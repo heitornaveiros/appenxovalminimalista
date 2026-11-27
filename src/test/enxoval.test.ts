@@ -1,0 +1,11 @@
+import {describe,it,expect} from 'vitest';
+import {calculateClothes,effectiveItems,initialItems,shoppingSummary,pregnancy} from '@/lib/enxoval';
+describe('Regras do enxoval',()=>{
+ it('julho, lavagem a cada 2 dias: 16,20,18,17 e fases 36,35',()=>{const c=calculateClothes(7,1);expect(c.map(s=>s.total)).toEqual([16,20,18,17]);expect(c.filter(s=>s.phase===1).reduce((a,s)=>a+s.total,0)).toBe(36);expect(c.filter(s=>s.phase===2).reduce((a,s)=>a+s.total,0)).toBe(35)});
+ it('janeiro: 14,26,21,16 e fases 40,37',()=>{const c=calculateClothes(1,1);expect(c.map(s=>s.total)).toEqual([14,26,21,16]);expect(c.filter(s=>s.phase===1).reduce((a,s)=>a+s.total,0)).toBe(40);expect(c.filter(s=>s.phase===2).reduce((a,s)=>a+s.total,0)).toBe(37)});
+ it('julho orçamento 5000: estimado 6924, essenciais 4839, saldo 161',()=>{const s=shoppingSummary(effectiveItems(initialItems,calculateClothes(7,1)),5000);expect([s.total,s.essentials,s.balance]).toEqual([6924,4839,161])});
+ it.each([['Roupas',1667,1667],['Higiene/Banho',582,582],['Quarto/Sono',1890,1070],['Amamentação',1335,320],['Passeio',1450,1200]])('categoria %s: total %i essenciais %i',(cat,total,essentials)=>{const s=shoppingSummary(effectiveItems(initialItems,calculateClothes(7,1)).filter(i=>i.category===cat),5000);expect(s.total).toBe(total);expect(s.essentials).toBe(essentials)});
+ it('lavagem diária 0.8, 2 vezes por semana 1.25: arredondar antes de elevar',()=>{expect(calculateClothes(7,0.8)[0]?.quantities).toEqual([1,4,3,1,3,4]);expect(calculateClothes(7,1.25)[0]?.quantities).toEqual([2,5,4,2,4,5])});
+ it('semana limitada a 0–42 e prazo 35 dias antes do parto',()=>{expect(pregnancy('2027-07-10',new Date(2026,0,1)).week).toBe(0);expect(pregnancy('2027-07-10',new Date(2028,0,1)).week).toBe(42);expect(pregnancy('2027-07-10',new Date(2027,5,1)).days).toBe(4)});
+ it('saldo desconta comprados, pendentes essenciais, mas não presentes',()=>{const items=initialItems.map(i=>({...i}));const item=items[2];if(!item)throw new Error('item ausente');item.status='Ganho em Chá de Bebê';const s=shoppingSummary(effectiveItems(items,calculateClothes(7,1)),5000);expect(s.balance).toBe(241);expect(s.gifted).toBe(80)});
+});

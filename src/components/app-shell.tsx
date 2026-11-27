@@ -1,0 +1,15 @@
+import {Link,useLocation,useNavigate,useRouter} from '@tanstack/react-router';
+import {useQueryClient} from '@tanstack/react-query';
+import {Home,Shirt,ShoppingBag,Leaf,Ellipsis,Sprout,UserRound,LogOut,ArrowRight} from 'lucide-react';
+import {Button} from '@/components/ui/button';
+import {useSession} from './session';
+import {supabase} from '@/integrations/supabase/client';
+import type {ReactNode} from 'react';
+import {toast} from 'sonner';
+export function AppShell({children}:{children:ReactNode}){
+ const {user}=useSession();const navigate=useNavigate();const queryClient=useQueryClient();const {pathname}=useLocation();
+ const nav=[{label:'Início',to:user?'/inicio':'/',icon:Home},{label:'Roupas',to:'/roupas',icon:Shirt},{label:'Compras',to:'/compras',icon:ShoppingBag},{label:'Anti-Enxoval',to:'/anti-enxoval',icon:Leaf},{label:'Mais',to:'/mais',icon:Ellipsis}] as const;
+ async function signOut(){await queryClient.cancelQueries();queryClient.clear();const {error}=await supabase.auth.signOut();if(error){toast.error('Não foi possível sair. Tente novamente.');return;}await navigate({to:'/auth',replace:true});}
+ return <><header className="app-header"><div className="header-inner"><Link to={user?'/inicio':'/'} className="brand"><span className="brand-symbol"><Sprout size={25} strokeWidth={1.5}/></span><span><span className="brand-title block">Enxoval Minimalista</span><span className="brand-caption block">Menos excesso. Mais carinho.</span></span></Link><div className="flex items-center gap-2">{user?<><span className="header-status text-xs text-muted-foreground mr-3">Um passo de cada vez</span><Button variant="ghost" size="icon" asChild title="Meu perfil"><Link to="/perfil" aria-label="Meu perfil"><UserRound/></Link></Button><Button variant="ghost" size="icon" title="Sair" aria-label="Sair" onClick={signOut}><LogOut/></Button></>:<Button variant="outline" asChild><Link to="/auth"><UserRound/>Entrar<span className="hidden sm:inline"> na minha conta</span></Link></Button>}</div></div></header><main className="app-main fade-in">{children}</main><footer className="bottom-wrap"><nav className="bottom-nav" aria-label="Navegação principal">{nav.map(n=><Link key={n.label} to={n.to} className={`nav-item ${(pathname===n.to||(n.label==='Mais'&&['/perfil','/clima','/privacidade','/termos'].includes(pathname)))?'active':''}`} aria-current={pathname===n.to?'page':undefined}><span className="nav-icon"><n.icon size={21} strokeWidth={1.7}/></span>{n.label}</Link>)}</nav><p className="medical-note">Conteúdo informativo. Não substitui o pediatra e o obstetra.</p></footer></>;
+}
+export function PageTitle({eyebrow,title,description}:{eyebrow:string;title:string;description:string}){return <div className="mb-7"><p className="eyebrow">{eyebrow}</p><h1 className="page-heading">{title}</h1><p className="subheading">{description}</p></div>;}

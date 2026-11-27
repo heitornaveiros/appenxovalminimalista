@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1795783402661,
+      "tag": "0000_enxoval_private_profiles_and_lists",
+      "breakpoints": true
+    }
+  ]
+}
