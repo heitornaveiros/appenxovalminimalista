@@ -10,33 +10,128 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AntiEnxovalRouteImport } from './routes/anti-enxoval'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as ComprasRouteImport } from './routes/compras'
+import { Route as InicioRouteImport } from './routes/inicio'
+import { Route as MaisRouteImport } from './routes/mais'
+import { Route as PerfilRouteImport } from './routes/perfil'
+import { Route as RoupasRouteImport } from './routes/roupas'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AntiEnxovalRoute = AntiEnxovalRouteImport.update({
+  id: '/anti-enxoval',
+  path: '/anti-enxoval',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ComprasRoute = ComprasRouteImport.update({
+  id: '/compras',
+  path: '/compras',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InicioRoute = InicioRouteImport.update({
+  id: '/inicio',
+  path: '/inicio',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MaisRoute = MaisRouteImport.update({
+  id: '/mais',
+  path: '/mais',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PerfilRoute = PerfilRouteImport.update({
+  id: '/perfil',
+  path: '/perfil',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RoupasRoute = RoupasRouteImport.update({
+  id: '/roupas',
+  path: '/roupas',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/anti-enxoval': typeof AntiEnxovalRoute
+  '/auth': typeof AuthRoute
+  '/compras': typeof ComprasRoute
+  '/inicio': typeof InicioRoute
+  '/mais': typeof MaisRoute
+  '/perfil': typeof PerfilRoute
+  '/roupas': typeof RoupasRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/anti-enxoval': typeof AntiEnxovalRoute
+  '/auth': typeof AuthRoute
+  '/compras': typeof ComprasRoute
+  '/inicio': typeof InicioRoute
+  '/mais': typeof MaisRoute
+  '/perfil': typeof PerfilRoute
+  '/roupas': typeof RoupasRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/anti-enxoval': typeof AntiEnxovalRoute
+  '/auth': typeof AuthRoute
+  '/compras': typeof ComprasRoute
+  '/inicio': typeof InicioRoute
+  '/mais': typeof MaisRoute
+  '/perfil': typeof PerfilRoute
+  '/roupas': typeof RoupasRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/anti-enxoval'
+    | '/auth'
+    | '/compras'
+    | '/inicio'
+    | '/mais'
+    | '/perfil'
+    | '/roupas'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/anti-enxoval'
+    | '/auth'
+    | '/compras'
+    | '/inicio'
+    | '/mais'
+    | '/perfil'
+    | '/roupas'
+  id:
+    | '__root__'
+    | '/'
+    | '/anti-enxoval'
+    | '/auth'
+    | '/compras'
+    | '/inicio'
+    | '/mais'
+    | '/perfil'
+    | '/roupas'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AntiEnxovalRoute: typeof AntiEnxovalRoute
+  AuthRoute: typeof AuthRoute
+  ComprasRoute: typeof ComprasRoute
+  InicioRoute: typeof InicioRoute
+  MaisRoute: typeof MaisRoute
+  PerfilRoute: typeof PerfilRoute
+  RoupasRoute: typeof RoupasRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +143,67 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/anti-enxoval': {
+      id: '/anti-enxoval'
+      path: '/anti-enxoval'
+      fullPath: '/anti-enxoval'
+      preLoaderRoute: typeof AntiEnxovalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/compras': {
+      id: '/compras'
+      path: '/compras'
+      fullPath: '/compras'
+      preLoaderRoute: typeof ComprasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/inicio': {
+      id: '/inicio'
+      path: '/inicio'
+      fullPath: '/inicio'
+      preLoaderRoute: typeof InicioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mais': {
+      id: '/mais'
+      path: '/mais'
+      fullPath: '/mais'
+      preLoaderRoute: typeof MaisRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/perfil': {
+      id: '/perfil'
+      path: '/perfil'
+      fullPath: '/perfil'
+      preLoaderRoute: typeof PerfilRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/roupas': {
+      id: '/roupas'
+      path: '/roupas'
+      fullPath: '/roupas'
+      preLoaderRoute: typeof RoupasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AntiEnxovalRoute: AntiEnxovalRoute,
+  AuthRoute: AuthRoute,
+  ComprasRoute: ComprasRoute,
+  InicioRoute: InicioRoute,
+  MaisRoute: MaisRoute,
+  PerfilRoute: PerfilRoute,
+  RoupasRoute: RoupasRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
