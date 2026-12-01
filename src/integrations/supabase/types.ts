@@ -19,6 +19,7 @@ export type Database = {
           purchased_access: boolean
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           purchased_access?: boolean
           user_id: string
@@ -43,6 +44,7 @@ export type Database = {
           quantity: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           piece_key: string
           quantity?: number
@@ -68,18 +70,19 @@ export type Database = {
           birth_month: number
           birth_year: number
           budget: number
-          climate: Json
+          climate: NonNullable<Json>
           consent_at: string | null
           created_at: string
           due_date: string | null
           id: string
           laundry_factor: number
         }
+        ComputedFields: never
         Insert: {
           birth_month?: number
           birth_year?: number
           budget?: number
-          climate?: Json
+          climate?: NonNullable<Json>
           consent_at?: string | null
           created_at?: string
           due_date?: string | null
@@ -90,7 +93,7 @@ export type Database = {
           birth_month?: number
           birth_year?: number
           budget?: number
-          climate?: Json
+          climate?: NonNullable<Json>
           consent_at?: string | null
           created_at?: string
           due_date?: string | null
@@ -102,19 +105,20 @@ export type Database = {
       shopping_items: {
         Row: {
           deleted: boolean
-          item: Json
+          item: NonNullable<Json>
           item_key: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           deleted?: boolean
-          item: Json
+          item: NonNullable<Json>
           item_key: string
           user_id: string
         }
         Update: {
           deleted?: boolean
-          item?: Json
+          item?: NonNullable<Json>
           item_key?: string
           user_id?: string
         }
@@ -131,15 +135,16 @@ export type Database = {
       shopping_templates: {
         Row: {
           id: string
-          item: Json
+          item: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           id: string
-          item: Json
+          item: NonNullable<Json>
         }
         Update: {
           id?: string
-          item?: Json
+          item?: NonNullable<Json>
         }
         Relationships: []
       }

@@ -8,6 +8,13 @@
       "when": 1795783402661,
       "tag": "0000_enxoval_private_profiles_and_lists",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796154033304,
+      "tag": "0001_restrict_shopping_templates",
+      "breakpoints": true
     }
   ]
 }
