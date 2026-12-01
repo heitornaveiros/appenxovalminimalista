@@ -38,6 +38,98 @@ export type Database = {
           },
         ]
       }
+      anti_decisoes: {
+        Row: {
+          decisao: string
+          item_key: number
+          preco: number | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          decisao?: string
+          item_key: number
+          preco?: number | null
+          user_id: string
+        }
+        Update: {
+          decisao?: string
+          item_key?: number
+          preco?: number | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "anti_decisoes_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      audio_ouvidos: {
+        Row: {
+          audio_id: string
+          criado_em: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          audio_id: string
+          criado_em?: string
+          user_id: string
+        }
+        Update: {
+          audio_id?: string
+          criado_em?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "audio_ouvidos_audio_id_fkey"
+            columns: ["audio_id"]
+            isOneToOne: false
+            referencedRelation: "audios"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "audio_ouvidos_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      audios: {
+        Row: {
+          audio_url: string | null
+          duracao: string
+          id: string
+          ordem: number
+          ouvir_quando: string
+          titulo: string
+        }
+        ComputedFields: never
+        Insert: {
+          audio_url?: string | null
+          duracao?: string
+          id?: string
+          ordem?: number
+          ouvir_quando?: string
+          titulo: string
+        }
+        Update: {
+          audio_url?: string | null
+          duracao?: string
+          id?: string
+          ordem?: number
+          ouvir_quando?: string
+          titulo?: string
+        }
+        Relationships: []
+      }
       clothing_inventory: {
         Row: {
           piece_key: string
@@ -64,6 +156,65 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      complementos: {
+        Row: {
+          codigo: string
+          descricao: string
+          id: string
+          link_compra: string
+          ordem: number
+          pdf_path: string | null
+          titulo: string
+        }
+        ComputedFields: never
+        Insert: {
+          codigo: string
+          descricao?: string
+          id?: string
+          link_compra?: string
+          ordem?: number
+          pdf_path?: string | null
+          titulo: string
+        }
+        Update: {
+          codigo?: string
+          descricao?: string
+          id?: string
+          link_compra?: string
+          ordem?: number
+          pdf_path?: string | null
+          titulo?: string
+        }
+        Relationships: []
+      }
+      compradores: {
+        Row: {
+          criado_em: string
+          email: string
+          id: string
+          nome: string
+          produtos: string[]
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          criado_em?: string
+          email: string
+          id?: string
+          nome?: string
+          produtos?: string[]
+          status?: string
+        }
+        Update: {
+          criado_em?: string
+          email?: string
+          id?: string
+          nome?: string
+          produtos?: string[]
+          status?: string
+        }
+        Relationships: []
       }
       profiles: {
         Row: {

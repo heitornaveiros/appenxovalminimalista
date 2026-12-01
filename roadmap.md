@@ -1,9 +1,8 @@
-# Enxoval Minimalista — Parte 1
-- [ ] Design Ninho Sereno e instalação na tela inicial.
-- [ ] Login por link mágico, perfil privado e onboarding com consentimento.
-- [ ] Início com resumos e datas.
-- [ ] Calculadora de roupas, clima e contadores salvos.
-- [ ] Compras com filtros, edição, status e itens próprios.
-- [ ] Perfil: exportação, exclusão, privacidade e termos.
-- [ ] Conferir cálculos, isolamento de dados e navegação.
-- Anti-Enxoval, Áudios e Biblioteca aguardam a especificação da Parte 2.
+# Enxoval Minimalista — Parte 2
+- [ ] Anti-Enxoval com 15 ralos, decisões e economia.
+- [ ] Áudios com player, velocidades e "ouvido".
+- [ ] Biblioteca: guia em PDF e complementos.
+- [ ] Controle de acesso por compra, webhook de compra e /admin.
+- [ ] PWA instalável com aviso discreto.
+- [ ] Acabamento e verificação em 375px.
+- Aguardando: e-mail de suporte, segredo do webhook, PDFs e áudios.

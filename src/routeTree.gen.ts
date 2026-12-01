@@ -11,12 +11,15 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AntiEnxovalRouteImport } from './routes/anti-enxoval'
+import { Route as AudiosRouteImport } from './routes/audios'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as BibliotecaRouteImport } from './routes/biblioteca'
 import { Route as ComprasRouteImport } from './routes/compras'
 import { Route as InicioRouteImport } from './routes/inicio'
 import { Route as MaisRouteImport } from './routes/mais'
 import { Route as PerfilRouteImport } from './routes/perfil'
 import { Route as RoupasRouteImport } from './routes/roupas'
+import { Route as ApiPublicWebhookCompraRouteImport } from './routes/api/public/webhook-compra'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -28,9 +31,19 @@ const AntiEnxovalRoute = AntiEnxovalRouteImport.update({
   path: '/anti-enxoval',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AudiosRoute = AudiosRouteImport.update({
+  id: '/audios',
+  path: '/audios',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BibliotecaRoute = BibliotecaRouteImport.update({
+  id: '/biblioteca',
+  path: '/biblioteca',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ComprasRoute = ComprasRouteImport.update({
@@ -58,80 +71,106 @@ const RoupasRoute = RoupasRouteImport.update({
   path: '/roupas',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicWebhookCompraRoute = ApiPublicWebhookCompraRouteImport.update({
+  id: '/api/public/webhook-compra',
+  path: '/api/public/webhook-compra',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/anti-enxoval': typeof AntiEnxovalRoute
+  '/audios': typeof AudiosRoute
   '/auth': typeof AuthRoute
+  '/biblioteca': typeof BibliotecaRoute
   '/compras': typeof ComprasRoute
   '/inicio': typeof InicioRoute
   '/mais': typeof MaisRoute
   '/perfil': typeof PerfilRoute
   '/roupas': typeof RoupasRoute
+  '/api/public/webhook-compra': typeof ApiPublicWebhookCompraRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/anti-enxoval': typeof AntiEnxovalRoute
+  '/audios': typeof AudiosRoute
   '/auth': typeof AuthRoute
+  '/biblioteca': typeof BibliotecaRoute
   '/compras': typeof ComprasRoute
   '/inicio': typeof InicioRoute
   '/mais': typeof MaisRoute
   '/perfil': typeof PerfilRoute
   '/roupas': typeof RoupasRoute
+  '/api/public/webhook-compra': typeof ApiPublicWebhookCompraRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/anti-enxoval': typeof AntiEnxovalRoute
+  '/audios': typeof AudiosRoute
   '/auth': typeof AuthRoute
+  '/biblioteca': typeof BibliotecaRoute
   '/compras': typeof ComprasRoute
   '/inicio': typeof InicioRoute
   '/mais': typeof MaisRoute
   '/perfil': typeof PerfilRoute
   '/roupas': typeof RoupasRoute
+  '/api/public/webhook-compra': typeof ApiPublicWebhookCompraRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/anti-enxoval'
+    | '/audios'
     | '/auth'
+    | '/biblioteca'
     | '/compras'
     | '/inicio'
     | '/mais'
     | '/perfil'
     | '/roupas'
+    | '/api/public/webhook-compra'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/anti-enxoval'
+    | '/audios'
     | '/auth'
+    | '/biblioteca'
     | '/compras'
     | '/inicio'
     | '/mais'
     | '/perfil'
     | '/roupas'
+    | '/api/public/webhook-compra'
   id:
     | '__root__'
     | '/'
     | '/anti-enxoval'
+    | '/audios'
     | '/auth'
+    | '/biblioteca'
     | '/compras'
     | '/inicio'
     | '/mais'
     | '/perfil'
     | '/roupas'
+    | '/api/public/webhook-compra'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AntiEnxovalRoute: typeof AntiEnxovalRoute
+  AudiosRoute: typeof AudiosRoute
   AuthRoute: typeof AuthRoute
+  BibliotecaRoute: typeof BibliotecaRoute
   ComprasRoute: typeof ComprasRoute
   InicioRoute: typeof InicioRoute
   MaisRoute: typeof MaisRoute
   PerfilRoute: typeof PerfilRoute
   RoupasRoute: typeof RoupasRoute
+  ApiPublicWebhookCompraRoute: typeof ApiPublicWebhookCompraRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -150,11 +189,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AntiEnxovalRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/audios': {
+      id: '/audios'
+      path: '/audios'
+      fullPath: '/audios'
+      preLoaderRoute: typeof AudiosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/auth': {
       id: '/auth'
       path: '/auth'
       fullPath: '/auth'
       preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/biblioteca': {
+      id: '/biblioteca'
+      path: '/biblioteca'
+      fullPath: '/biblioteca'
+      preLoaderRoute: typeof BibliotecaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/compras': {
@@ -192,18 +245,28 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RoupasRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/webhook-compra': {
+      id: '/api/public/webhook-compra'
+      path: '/api/public/webhook-compra'
+      fullPath: '/api/public/webhook-compra'
+      preLoaderRoute: typeof ApiPublicWebhookCompraRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AntiEnxovalRoute: AntiEnxovalRoute,
+  AudiosRoute: AudiosRoute,
   AuthRoute: AuthRoute,
+  BibliotecaRoute: BibliotecaRoute,
   ComprasRoute: ComprasRoute,
   InicioRoute: InicioRoute,
   MaisRoute: MaisRoute,
   PerfilRoute: PerfilRoute,
   RoupasRoute: RoupasRoute,
+  ApiPublicWebhookCompraRoute: ApiPublicWebhookCompraRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

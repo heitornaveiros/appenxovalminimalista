@@ -1,4 +1,7 @@
 export const NOME_PRODUTO = 'Enxoval Minimalista';
 export const EMAIL_SUPORTE = '[E-MAIL]';
 export const LINK_CHECKOUT = '[URL]';
+// true pula a checagem de compra (útil para testes). Mude para false ao lançar.
 export const ACESSO_LIVRE = true;
+export const ADMIN_EMAILS = ['contatoheitornaveiros@gmail.com'];
+export const GUIA_PATH = 'guia/guia-enxoval-minimalista.pdf';

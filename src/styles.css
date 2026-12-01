@@ -259,3 +259,13 @@ progress::-webkit-progress-value { background: var(--sage); border-radius: 4px; 
  .clothing-grid { grid-template-columns: 1fr; } .filter-row { grid-template-columns: repeat(2,minmax(0,1fr)); } .filter-row .search-input { grid-column: span 2; }
  .purchase-card { grid-template-columns: 35px minmax(0,1fr) auto; gap: 10px; padding: 15px; } .purchase-card .purchase-edit { grid-column: 3; grid-row: 2; } .purchase-card .purchase-price { grid-column: 3; grid-row: 1; } .purchase-name { font-size: 12px; } .field-row { gap: 12px; } .header-status { display: none; } .bottom-nav { height: 70px; } .medical-note { font-size: 9px; }
 }
+.anti-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+.anti-stats { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.anti-badge { flex-shrink: 0; font-size: 10px; font-weight: 600; padding: 4px 9px; border-radius: 5px; border: 1px solid var(--border); color: var(--muted-foreground); background: var(--card); }
+.anti-badge.safety { background: var(--terracotta-light); border-color: var(--terracotta); color: var(--primary); }
+.decision-group { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px; }
+.decision { min-height: 44px; border: 1px solid var(--border); border-radius: 8px; font-size: 12px; background: var(--card); transition: background-color .15s, border-color .15s; }
+.decision.on { background: var(--sage-light); border-color: var(--sage); color: var(--secondary-foreground); font-weight: 600; }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.install-hint { position: fixed; left: 12px; right: 12px; bottom: calc(110px + env(safe-area-inset-bottom)); max-width: 420px; margin: auto; z-index: 40; display: flex; align-items: center; gap: 10px; padding: 12px 14px; }
+@media (max-width: 760px) { .anti-grid { grid-template-columns: 1fr; } .anti-stats { grid-template-columns: 1fr; } .anti-stats .stat-card { min-height: 0; } }
