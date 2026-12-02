@@ -10,13 +10,11 @@ import {Checkbox} from '@/components/ui/checkbox';
 import {useSession} from '@/components/session';
 import {supabase} from '@/integrations/supabase/client';
 import {laundry,months,type Profile} from '@/lib/enxoval';
-import {workspaceQuery} from '@/lib/workspace-query';
+import {WorkspaceGate} from '@/components/workspace-gate';
 import {deleteMyAccount,saveProfile} from '@/lib/workspace.functions';
 import {pageHead} from '@/lib/head';
 export const Route=createFileRoute('/perfil')({head:()=>pageHead('Meu perfil','Data prevista, rotina de lavagem, orçamento e clima para personalizar o enxoval.'),component:Perfil});
-function Perfil(){const {user,ready}=useSession();const navigate=useNavigate();const q=useQuery({...workspaceQuery,enabled:!!user});
- useEffect(()=>{if(ready&&!user)navigate({to:'/auth',replace:true});},[ready,user,navigate]);
- return <AppShell><PageTitle eyebrow="Perfil" title="Meu perfil" description="Usamos estes dados só para calcular o seu enxoval."/>{q.data?<Form p={q.data.profile} items={q.data.items}/>:<p className="subheading">Carregando...</p>}</AppShell>;}
+function Perfil(){return <AppShell><PageTitle eyebrow="Perfil" title="Meu perfil" description="Usamos estes dados só para calcular o seu enxoval."/><WorkspaceGate needsProfile={false}>{w=><Form p={w.profile} items={w.items}/>}</WorkspaceGate></AppShell>;}
 function Form({p,items}:{p:Profile;items:unknown[]}){const qc=useQueryClient();const navigate=useNavigate();
  const [f,setF]=useState({due_date:p.due_date??'',birth_month:p.birth_month,birth_year:p.birth_year,laundry_factor:p.laundry_factor,budget:p.budget,consent:!!p.consent_at});
  async function submit(e:React.FormEvent){e.preventDefault();try{await saveProfile({data:{...f,due_date:f.due_date||null,laundry_factor:Number(f.laundry_factor) as 0.8|1|1.25,climate:p.climate}});await qc.invalidateQueries({queryKey:['workspace']});toast.success('Perfil salvo.');navigate({to:'/inicio'});}catch(err){toast.error(err instanceof Error?err.message:'Não foi possível salvar.');}}

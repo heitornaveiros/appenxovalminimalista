@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## App rules
+- Keep purchase authorization in server-only helpers; every content read/write checks it so refunds apply on the next request.
+- Admin permissions use the verified account email against the configured allowlist on the server; never trust browser claims.
+- Keep payment webhook mapping in a pure module, with a secret-checked public server route, so provider formats can change independently.
+- Store PDFs and MP3s privately; issue short-lived signed download/upload URLs only after checking entitlement or administration.
+- Generate offline caching through vite-plugin-pwa with a single preview-safe registration wrapper; never cache RPC responses or admin HTML.

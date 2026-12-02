@@ -1,8 +1,12 @@
 # Enxoval Minimalista — Parte 2
-- [ ] Anti-Enxoval com 15 ralos, decisões e economia.
-- [ ] Áudios com player, velocidades e "ouvido".
-- [ ] Biblioteca: guia em PDF e complementos.
-- [ ] Controle de acesso por compra, webhook de compra e /admin.
-- [ ] PWA instalável com aviso discreto.
-- [ ] Acabamento e verificação em 375px.
-- Aguardando: e-mail de suporte, segredo do webhook, PDFs e áudios.
+- [x] Anti-Enxoval com 15 ralos, decisões e economia.
+- [x] Áudios com player, velocidades e "ouvido" (arquivos pendentes).
+- [x] Biblioteca: guia em PDF e complementos (arquivos pendentes).
+- [x] Controle de acesso por compra, webhook de compra e /admin; compra e reembolso conferidos pelo app.
+- [x] Instalação: ícones, manifest e aviso dispensável; cache configurado somente para publicação.
+- [x] Acabamento e verificação em 375px e computador.
+- [ ] Validar instalação e cache offline após publicação; nenhuma publicação disponível para essa conferência.
+- [ ] Enviar PDFs e MP3s reais pelo /admin; depende dos arquivos do usuário.
+- [ ] Configurar e-mail de suporte e links de compra; depende dos dados do usuário.
+- [ ] Adaptar e conectar a plataforma de pagamento; depende do formato dos eventos e da configuração do webhook na plataforma.
+- WEBHOOK_SECRET salvo. Administrador configurado. ACESSO_LIVRE permanece true, como antes; desativar ao lançar.

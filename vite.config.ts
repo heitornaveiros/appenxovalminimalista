@@ -9,7 +9,9 @@
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
+import {VitePWA} from 'vite-plugin-pwa';
 export default defineConfig({
+  vite: {plugins:[VitePWA({strategies:'generateSW',outDir:'dist/client',manifest:false,injectRegister:null,registerType:'autoUpdate',devOptions:{enabled:false},workbox:{globPatterns:['**/*.{js,css,png,ico,woff2}'],navigateFallback:null,runtimeCaching:[{urlPattern:({request,url})=>request.mode==='navigate'&&!url.pathname.startsWith('/~oauth')&&!url.pathname.startsWith('/api')&&!url.pathname.startsWith('/admin'),handler:'NetworkFirst'},{urlPattern:({url,sameOrigin})=>sameOrigin&&/\/assets\/.+-[a-zA-Z0-9_-]+\.(js|css|woff2)$/.test(url.pathname),handler:'CacheFirst'}]}})]},
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this

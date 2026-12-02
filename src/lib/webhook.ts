@@ -13,7 +13,5 @@ export function mapearPayload(raw:unknown):EventoCompra{
 export function aplicarEvento(atual:{status:StatusComprador;produtos:string[]}|null,ev:EventoCompra):{status:StatusComprador;produtos:string[]}{
  const produtos=atual?.produtos??[];
  if(ev.evento==='compra_aprovada')return {status:atual?.status==='bloqueado'?'bloqueado':'ativo',produtos:[...new Set([...produtos,...ev.produtos])]};
- if(!atual)return {status:'reembolsado',produtos:ev.produtos};
- if(ev.produtos.length===0||ev.produtos.includes('principal'))return {status:'reembolsado',produtos};
- return {status:atual.status,produtos:produtos.filter(p=>!ev.produtos.includes(p as Produto))};
+ return {status:'reembolsado',produtos:atual?.produtos??ev.produtos};
 }

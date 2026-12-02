@@ -1,8 +1,8 @@
 import {createFileRoute,Link} from '@tanstack/react-router';
+import {Headphones,BookOpen,UserRound,Settings,ChevronRight} from 'lucide-react';
 import {AppShell,PageTitle} from '@/components/app-shell';
+import {WorkspaceGate} from '@/components/workspace-gate';
 import {EMAIL_SUPORTE} from '@/config';
 import {pageHead} from '@/lib/head';
-export const Route=createFileRoute('/mais')({head:()=>pageHead('Mais','Perfil, privacidade, termos e contato do Enxoval Minimalista.'),component:()=><AppShell><PageTitle eyebrow="Mais" title="Sua conta" description="Perfil, privacidade e contato."/><div className="space-y-3">
-<Link to="/perfil" className="soft-card block">Meu perfil e dados</Link>
-<div className="soft-card"><h2 className="section-title mb-2">Privacidade</h2><p className="subheading">Seus dados ficam privados na sua conta e só são usados para personalizar o enxoval. Você pode excluir sua conta a qualquer momento no perfil.</p></div>
-<div className="soft-card"><h2 className="section-title mb-2">Termos</h2><p className="subheading">Conteúdo informativo. Não substitui o pediatra e o obstetra. Contato: {EMAIL_SUPORTE}</p></div></div></AppShell>});
+export const Route=createFileRoute('/mais')({head:()=>pageHead('Mais','Áudios, biblioteca, perfil, privacidade e contato do Enxoval Minimalista.'),component:Mais});
+function Mais(){return <AppShell><PageTitle eyebrow="Mais" title="Para cuidar de cada etapa" description="Áudios, biblioteca e sua conta."/><WorkspaceGate needsProfile={false}>{w=><><div className="space-y-3 mb-7">{[{to:'/audios',label:'Áudios',icon:Headphones},{to:'/biblioteca',label:'Biblioteca',icon:BookOpen},{to:'/perfil',label:'Meu perfil e dados',icon:UserRound},...(w.isAdmin?[{to:'/admin',label:'Administração',icon:Settings}]:[])] .map(x=><Link key={x.to} to={x.to as '/audios'|'/biblioteca'|'/perfil'|'/admin'} className="soft-card flex items-center gap-3"><x.icon size={21}/><span className="flex-1 font-medium">{x.label}</span><ChevronRight size={18}/></Link>)}</div><section className="border-t pt-5"><h2 className="section-title mb-2">Privacidade</h2><p className="subheading">Seus dados ficam privados na sua conta e só são usados para personalizar o enxoval. Você pode excluir sua conta a qualquer momento no perfil.</p><h2 className="section-title mt-6 mb-2">Termos</h2><p className="subheading">Conteúdo informativo. Não substitui o pediatra e o obstetra. Contato: {EMAIL_SUPORTE}</p></section></>}</WorkspaceGate></AppShell>;}

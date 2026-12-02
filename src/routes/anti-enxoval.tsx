@@ -2,6 +2,7 @@ import {createFileRoute} from '@tanstack/react-router';
 import {useQuery,useQueryClient} from '@tanstack/react-query';
 import {useServerFn} from '@tanstack/react-start';
 import {toast} from 'sonner';
+import {Button} from '@/components/ui/button';
 import {AppShell,PageTitle} from '@/components/app-shell';
 import {WorkspaceGate} from '@/components/workspace-gate';
 import {antiItems,antiSummary,type AntiEstado,type Decisao} from '@/lib/anti-enxoval';
@@ -21,5 +22,5 @@ function Lista(){const fetchAnti=useServerFn(getAnti);const save=useServerFn(sav
  <div className="anti-grid">{antiItems.map(i=>{const e=estado[i.id];const dec=e?.decisao??'decidindo';return <article key={i.id} className="soft-card anti-card"><div className="flex items-start justify-between gap-3"><h2 className="font-semibold leading-snug min-w-0">{i.id}. {i.nome}</h2><span className={`anti-badge ${i.tipo==='Segurança'?'safety':''}`}>{i.tipo}</span></div>
  <p className="text-sm mt-3"><strong>Por que riscar:</strong> {i.porque}</p><p className="text-sm mt-1"><strong>O que fazer no lugar:</strong> {i.lugar}</p>
  <label className="field mt-4">Preço de referência (R$)<input type="number" min={0} inputMode="numeric" defaultValue={e?.preco??i.preco} onBlur={ev=>{const v=Math.max(0,Number(ev.target.value)||0);if(v!==(e?.preco??i.preco))update(i.id,{preco:v});}}/></label>
- <div className="decision-group mt-3" role="radiogroup" aria-label={`Decisão sobre ${i.nome}`}>{opcoes.map(o=><button key={o.v} type="button" role="radio" aria-checked={dec===o.v} className={`decision ${dec===o.v?'on':''}`} onClick={()=>update(i.id,{decisao:o.v})}>{o.l}</button>)}</div></article>;})}</div>
+ <div className="decision-group mt-3" role="group" aria-label={`Decisão sobre ${i.nome}`}>{opcoes.map(o=><Button variant="outline" key={o.v} type="button" aria-pressed={dec===o.v} className={`decision ${dec===o.v?'on':''}`} onClick={()=>update(i.id,{decisao:o.v})}>{o.l}</Button>)}</div></article>;})}</div>
  <p className="gentle-note">Os itens de Segurança resumem orientações gerais de sono seguro. Confirme com o pediatra do seu bebê. Os preços são referências aproximadas.</p></>;}

@@ -13,6 +13,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Toaster } from '@/components/ui/sonner';
+import { InstallHint } from '@/components/install-hint';
 import { SessionProvider } from '@/components/session-provider';
 
 function NotFoundComponent() {
@@ -131,7 +132,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <SessionProvider><Outlet /></SessionProvider>
-      <Toaster />
+      <Toaster /><InstallHint />
     </QueryClientProvider>
   );
 }
