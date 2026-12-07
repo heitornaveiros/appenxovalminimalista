@@ -4,24 +4,26 @@ import { cva, type VariantProps } from "class-variance-authority";
 
 import { cn } from "@/lib/utils";
 
+// Ninho Sereno v1.0 (design-system/componentes.md). Mínimo 44px, padrão 48px, raio 12px.
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium cursor-pointer transition-colors focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-[12px] font-semibold text-[15px] cursor-pointer transition-colors focus-visible:outline-none focus-visible:shadow-focus disabled:pointer-events-none disabled:bg-sand disabled:text-[#8A847D] disabled:border-transparent disabled:cursor-not-allowed [&_svg]:pointer-events-none [&_svg]:size-[18px] [&_svg]:shrink-0",
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground shadow hover:bg-primary/90",
-        destructive: "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90",
-        outline:
-          "border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground",
-        secondary: "bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80",
-        ghost: "hover:bg-accent hover:text-accent-foreground",
-        link: "text-primary underline-offset-4 hover:underline",
+        default: "bg-primary text-primary-foreground hover:bg-primary-hover",
+        purchase: "bg-primary text-primary-foreground hover:bg-primary-hover shadow-sm",
+        navigation: "bg-card text-foreground border-[1.5px] border-input hover:border-foreground",
+        outline: "bg-card text-foreground border-[1.5px] border-input hover:border-foreground",
+        secondary: "bg-secondary text-secondary-foreground hover:bg-[#E2EBE6]",
+        ghost: "text-foreground hover:bg-sand",
+        link: "text-terracotta-deep underline underline-offset-4 px-1",
+        destructive: "bg-card text-destructive border-[1.5px] border-destructive hover:bg-[#FBEDEA]",
       },
       size: {
-        default: "h-11 px-5 py-2",
-        sm: "h-11 rounded-md px-3 text-xs",
-        lg: "h-12 rounded-md px-8",
-        icon: "h-11 w-11",
+        sm: "h-11 px-4 text-sm",
+        default: "h-12 px-[22px]",
+        lg: "h-14 px-7 text-base",
+        icon: "size-11",
       },
     },
     defaultVariants: {
