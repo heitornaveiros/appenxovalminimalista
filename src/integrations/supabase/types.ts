@@ -190,6 +190,8 @@ export type Database = {
       }
       compradores: {
         Row: {
+          acesso_expira_em: string | null
+          acesso_iniciado_em: string | null
           criado_em: string
           email: string
           id: string
@@ -199,6 +201,8 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          acesso_expira_em?: string | null
+          acesso_iniciado_em?: string | null
           criado_em?: string
           email: string
           id?: string
@@ -207,6 +211,8 @@ export type Database = {
           status?: string
         }
         Update: {
+          acesso_expira_em?: string | null
+          acesso_iniciado_em?: string | null
           criado_em?: string
           email?: string
           id?: string
@@ -296,6 +302,28 @@ export type Database = {
         Update: {
           id?: string
           item?: NonNullable<Json>
+        }
+        Relationships: []
+      }
+      transacoes_webhook: {
+        Row: {
+          email: string
+          evento: string
+          recebido_em: string
+          transacao_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          email: string
+          evento: string
+          recebido_em?: string
+          transacao_id: string
+        }
+        Update: {
+          email?: string
+          evento?: string
+          recebido_em?: string
+          transacao_id?: string
         }
         Relationships: []
       }
