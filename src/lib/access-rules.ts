@@ -7,6 +7,17 @@ export function hasPrincipal(free:boolean,buyer:CompradorAcesso|null,agora:Date=
  if(!buyer||buyer.status!=='ativo'||!buyer.produtos.includes('principal')||!buyer.acesso_expira_em)return false;
  return new Date(buyer.acesso_expira_em).getTime()>agora.getTime();
 }
+export const AVISO_RENOVACAO_DIAS=30;
+export const AVISO_DISPENSA_DIAS=7;
+export const AVISO_DISPENSADO_KEY='enxoval:aviso-renovacao-dispensado-em';
+/** Banner nos últimos 30 dias de acesso; some por 7 dias quando dispensado. */
+export function avisoRenovacaoVisivel(expiraEm:string|null|undefined,dispensadoEm:string|null|undefined,agora:Date){
+ if(!expiraEm)return false;
+ const falta=new Date(expiraEm).getTime()-agora.getTime();
+ if(falta<=0||falta>AVISO_RENOVACAO_DIAS*DIA_MS)return false;
+ if(dispensadoEm){const desde=agora.getTime()-new Date(dispensadoEm).getTime();if(desde>=0&&desde<AVISO_DISPENSA_DIAS*DIA_MS)return false;}
+ return true;
+}
 export type MotivoBloqueio='sem_compra'|'expirado'|'reembolsado'|'bloqueado';
 /** Por que o acesso está fechado (null = liberado). Separa "nunca comprou" de "acesso terminou". */
 export function motivoBloqueio(free:boolean,buyer:CompradorAcesso|null,agora:Date=new Date()):MotivoBloqueio|null{
