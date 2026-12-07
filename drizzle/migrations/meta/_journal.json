@@ -22,6 +22,20 @@
       "when": 1796154321228,
       "tag": "0002_parte2_conteudo_e_acesso",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796654664938,
+      "tag": "0003_adicionar_validade_acesso_e_transacoes_webhook",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796654698240,
+      "tag": "0004_restringir_permissoes_transacoes_webhook",
+      "breakpoints": true
     }
   ]
 }
