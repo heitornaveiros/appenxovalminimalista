@@ -14,6 +14,17 @@ const produtos=z.array(z.enum(['principal','mala','farmacinha'])).max(3);
 export const saveComprador=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator(i=>z.object({email:z.string().trim().toLowerCase().email().max(255),nome:z.string().trim().max(200),status:z.enum(['ativo','reembolsado','bloqueado']),produtos}).parse(i)).handler(async({data,context})=>{
  const {adminClient}=await import('./access.server');const db=adminClient(context.claims.email);const {error}=await db.from('compradores').upsert(data,{onConflict:'email'});if(error)throw new Error('Não foi possível salvar o comprador.');return {ok:true};
 });
+/** "Conceder acesso" manual: mesma regra de uma compra aprovada do principal (soma 365 dias se ativo). */
+export const concederAcesso=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator(i=>z.object({email:z.string().trim().toLowerCase().email().max(255)}).parse(i)).handler(async({data,context})=>{
+ const {adminClient}=await import('./access.server');const {aplicarEvento}=await import('./webhook');
+ // eslint-disable-next-line @typescript-eslint/no-explicit-any
+ const db=adminClient(context.claims.email) as any;
+ const {data:atual,error}=await db.from('compradores').select('status,produtos,nome,acesso_iniciado_em,acesso_expira_em').eq('email',data.email).maybeSingle();
+ if(error)throw new Error('Não foi possível carregar o comprador.');
+ const next=aplicarEvento(atual??null,{email:data.email,nome:atual?.nome??'',evento:'compra_aprovada',produtos:['principal'],transacao_id:`admin:${crypto.randomUUID()}`});
+ const {error:e2}=await db.from('compradores').upsert({email:data.email,nome:atual?.nome??'',...next,status:'ativo'},{onConflict:'email'});
+ if(e2)throw new Error('Não foi possível conceder o acesso.');return {ok:true,acesso_expira_em:next.acesso_expira_em};
+});
 export const saveAudio=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator(i=>z.object({id:z.string().uuid().optional(),titulo:z.string().trim().min(1).max(200),ouvir_quando:z.string().trim().max(200),duracao:z.string().trim().max(10),audio_url:z.string().max(300).nullable(),ordem:z.number().int().min(0).max(1000)}).parse(i)).handler(async({data,context})=>{
  const {adminClient}=await import('./access.server');const db=adminClient(context.claims.email);const {id,...fields}=data;const {error}=id?await db.from('audios').update(fields).eq('id',id):await db.from('audios').insert(fields);if(error)throw new Error('Não foi possível salvar o áudio.');return {ok:true};
 });

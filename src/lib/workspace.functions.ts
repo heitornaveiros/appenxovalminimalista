@@ -3,7 +3,7 @@ import { requireSupabaseAuth } from '@/integrations/supabase/auth-middleware';
 import { z } from 'zod';
 import type { Item, Profile } from './enxoval';
 
-export type Workspace = {profile:Profile; items:Item[]; inventory:Record<string,number>; locked:boolean; isAdmin:boolean};
+export type Workspace = {profile:Profile; items:Item[]; inventory:Record<string,number>; locked:boolean; isAdmin:boolean; acessoExpiraEm:string|null; motivoBloqueio:import('./access-rules').MotivoBloqueio|null};
 const climateSchema=z.array(z.enum(['Quente','Frio'])).length(12);
 export const profileSchema=z.object({due_date:z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullable(),birth_month:z.number().int().min(1).max(12),birth_year:z.number().int().min(2020).max(2100),laundry_factor:z.union([z.literal(0.8),z.literal(1),z.literal(1.25)]),budget:z.number().min(0).max(10000000),climate:climateSchema,consent:z.boolean()});
 export const itemSchema=z.object({id:z.string().min(1).max(80),category:z.enum(['Roupas','Higiene/Banho','Quarto/Sono','Amamentação','Passeio']),name:z.string().trim().min(1).max(180),quantity:z.number().int().min(0).max(100000),priority:z.enum(['Essencial','Opcional']),phase:z.number().int().min(1).max(2),price:z.number().min(0).max(10000000),note:z.string().max(2000),status:z.enum(['Pendente','Comprado','Ganho em Chá de Bebê']),clothing_phase:z.number().int().min(1).max(2).nullable(),custom:z.boolean()});
@@ -24,7 +24,7 @@ export const getWorkspace=createServerFn({method:'GET'}).middleware([requireSupa
  const items=(t.data??[]).sort((x,y)=>Number(x.id.replace('base-',''))-Number(y.id.replace('base-',''))).filter(row=>!overrides.get(row.id)?.deleted).map(row=>(overrides.get(row.id)?.item??row.item) as unknown as Item);
  const ids=new Set((t.data??[]).map(r=>r.id));
  for(const row of i.data??[])if(!ids.has(row.item_key)&&!row.deleted)items.push(row.item as unknown as Item);
- return {profile,items:locked?[]:items,inventory:locked?{}:Object.fromEntries((c.data??[]).map(r=>[r.piece_key,r.quantity])),locked,isAdmin:a.isAdmin};
+ return {profile,items:locked?[]:items,inventory:locked?{}:Object.fromEntries((c.data??[]).map(r=>[r.piece_key,r.quantity])),locked,isAdmin:a.isAdmin,acessoExpiraEm:a.expiraEm,motivoBloqueio:a.motivo};
 });
 export const saveProfile=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator(input=>profileSchema.parse(input)).handler(async({data,context})=>{
  const old=await context.supabase.from('profiles').select('consent_at').eq('id',context.userId).single();
