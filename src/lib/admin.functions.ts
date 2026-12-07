@@ -17,11 +17,10 @@ export const saveComprador=createServerFn({method:'POST'}).middleware([requireSu
 /** "Conceder acesso" manual: mesma regra de uma compra aprovada do principal (soma 365 dias se ativo). */
 export const concederAcesso=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator(i=>z.object({email:z.string().trim().toLowerCase().email().max(255)}).parse(i)).handler(async({data,context})=>{
  const {adminClient}=await import('./access.server');const {aplicarEvento}=await import('./webhook');
- // eslint-disable-next-line @typescript-eslint/no-explicit-any
- const db=adminClient(context.claims.email) as any;
+ const db=adminClient(context.claims.email);
  const {data:atual,error}=await db.from('compradores').select('status,produtos,nome,acesso_iniciado_em,acesso_expira_em').eq('email',data.email).maybeSingle();
  if(error)throw new Error('Não foi possível carregar o comprador.');
- const next=aplicarEvento(atual??null,{email:data.email,nome:atual?.nome??'',evento:'compra_aprovada',produtos:['principal'],transacao_id:`admin:${crypto.randomUUID()}`});
+ const next=aplicarEvento(atual?{...atual,status:atual.status as 'ativo'|'reembolsado'|'bloqueado'}:null,{email:data.email,nome:atual?.nome??'',evento:'compra_aprovada',produtos:['principal'],transacao_id:`admin:${crypto.randomUUID()}`});
  const {error:e2}=await db.from('compradores').upsert({email:data.email,nome:atual?.nome??'',...next,status:'ativo'},{onConflict:'email'});
  if(e2)throw new Error('Não foi possível conceder o acesso.');return {ok:true,acesso_expira_em:next.acesso_expira_em};
 });

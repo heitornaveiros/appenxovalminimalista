@@ -6,9 +6,7 @@ export function isAdminEmail(email:unknown){return typeof email==='string'&&ADMI
 export async function getAcesso(email:unknown):Promise<Acesso>{
  const isAdmin=isAdminEmail(email);let buyer:CompradorAcesso|null=null;
  if(typeof email==='string'&&email){
-  // acesso_expira_em vem da migração do acesso anual; cliente sem tipos até os tipos serem regenerados.
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const {data,error}=await (supabaseAdmin as any).from('compradores').select('status,produtos,acesso_expira_em').eq('email',email.toLowerCase()).maybeSingle();
+  const {data,error}=await supabaseAdmin.from('compradores').select('status,produtos,acesso_expira_em').eq('email',email.toLowerCase()).maybeSingle();
   if(error)throw new Error('Não foi possível conferir seu acesso.');
   buyer=data??null;
  }
