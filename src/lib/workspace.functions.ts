@@ -66,8 +66,7 @@ export const exportMyData=createServerFn({method:'GET'}).middleware([requireSupa
  let compra:Compra|null=null;const email=context.claims.email;
  if(typeof email==='string'&&email){
   const {supabaseAdmin}=await import('@/integrations/supabase/client.server');
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const {data,error}=await (supabaseAdmin as any).from('compradores').select('email,nome,status,produtos,criado_em,acesso_iniciado_em,acesso_expira_em').eq('email',email.toLowerCase()).maybeSingle();
+  const {data,error}=await supabaseAdmin.from('compradores').select('email,nome,status,produtos,criado_em,acesso_iniciado_em,acesso_expira_em').eq('email',email.toLowerCase()).maybeSingle();
   if(error)throw new Error('Não foi possível reunir seus dados. Tente novamente.');
   compra=data??null;
  }
