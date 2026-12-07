@@ -6,7 +6,7 @@ import {GUIA_PATH} from '@/config';
 
 export const getAdminData=createServerFn({method:'GET'}).middleware([requireSupabaseAuth]).handler(async({context})=>{
  const {adminClient}=await import('./access.server');const db=adminClient(context.claims.email);
- const [c,a,k,g]=await Promise.all([db.from('compradores').select('id,email,nome,status,produtos,criado_em').order('criado_em',{ascending:false}).limit(1000),db.from('audios').select('id,titulo,ouvir_quando,duracao,audio_url,ordem').order('ordem').limit(50),db.from('complementos').select('id,codigo,titulo,descricao,pdf_path,link_compra,ordem').order('ordem').limit(50),db.storage.from('arquivos').list('guia')]);
+ const [c,a,k,g]=await Promise.all([db.from('compradores').select('id,email,nome,status,produtos,criado_em,acesso_iniciado_em,acesso_expira_em').order('criado_em',{ascending:false}).limit(1000),db.from('audios').select('id,titulo,ouvir_quando,duracao,audio_url,ordem').order('ordem').limit(50),db.from('complementos').select('id,codigo,titulo,descricao,pdf_path,link_compra,ordem').order('ordem').limit(50),db.storage.from('arquivos').list('guia')]);
  if(c.error||a.error||k.error)throw new Error('Não foi possível carregar a administração.');
  return {compradores:c.data,audios:a.data,complementos:k.data,guia:!!g.data?.some(f=>GUIA_PATH.endsWith(f.name))};
 });
