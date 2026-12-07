@@ -1,0 +1,325 @@
+{
+  "orcamento_padrao": 5000,
+  "itens": [
+    {
+      "categoria": "Roupas",
+      "item": "Roupas RN + P (total de peças da Aba 1)",
+      "quantidade": "calculadora_fase1",
+      "prioridade": "Essencial",
+      "fase": 1,
+      "preco_unitario": 22,
+      "status_inicial": "Pendente",
+      "observacao": "Lave tudo com sabão neutro antes do parto. Ajuste as quantidades na Aba 1."
+    },
+    {
+      "categoria": "Roupas",
+      "item": "Roupas M + G (total de peças da Aba 1)",
+      "quantidade": "calculadora_fase2",
+      "prioridade": "Essencial",
+      "fase": 2,
+      "preco_unitario": 25,
+      "status_inicial": "Pendente",
+      "observacao": "Compre depois ou peça no chá de bebê."
+    },
+    {
+      "categoria": "Higiene/Banho",
+      "item": "Banheira simples",
+      "quantidade": 1,
+      "prioridade": "Essencial",
+      "fase": 1,
+      "preco_unitario": 80,
+      "status_inicial": "Pendente",
+      "observacao": "Dispensa suporte e trocador acoplados."
+    },
+    {
+      "categoria": "Higiene/Banho",
+      "item": "Toalha de banho com capuz",
+      "quantidade": 2,
+      "prioridade": "Essencial",
+      "fase": 1,
+      "preco_unitario": 40,
+      "status_inicial": "Pendente",
+      "observacao": ""
+    },
+    {
+      "categoria": "Higiene/Banho",
+      "item": "Fraldas RN (pacote)",
+      "quantidade": 2,
+      "prioridade": "Essencial",
+      "fase": 1,
+      "preco_unitario": 35,
+      "status_inicial": "Pendente",
+      "observacao": "Compre pouco: o bebê pode nascer grande."
+    },
+    {
+      "categoria": "Higiene/Banho",
+      "item": "Fraldas P (pacote)",
+      "quantidade": 3,
+      "prioridade": "Essencial",
+      "fase": 2,
+      "preco_unitario": 40,
+      "status_inicial": "Pendente",
+      "observacao": "Compre quando souber o peso e o ritmo do bebê."
+    },
+    {
+      "categoria": "Higiene/Banho",
+      "item": "Lenço umedecido sem perfume (pacote)",
+      "quantidade": 3,
+      "prioridade": "Essencial",
+      "fase": 1,
+      "preco_unitario": 15,
+      "status_inicial": "Pendente",
+      "observacao": ""
+    },
+    {
+      "categoria": "Higiene/Banho",
+      "item": "Sabonete líquido neutro",
+      "quantidade": 1,
+      "prioridade": "Essencial",
+      "fase": 1,
+      "preco_unitario": 25,
+      "status_inicial": "Pendente",
+      "observacao": "Neutro e sem perfume."
+    },
+    {
+      "categoria": "Higiene/Banho",
+      "item": "Pomada para assadura",
+      "quantidade": 1,
+      "prioridade": "Essencial",
+      "fase": 1,
+      "preco_unitario": 30,
+      "status_inicial": "Pendente",
+      "observacao": "Peça a indicação do pediatra."
+    },
+    {
+      "categoria": "Higiene/Banho",
+      "item": "Cortador de unha ou lixa para bebê",
+      "quantidade": 1,
+      "prioridade": "Essencial",
+      "fase": 1,
+      "preco_unitario": 20,
+      "status_inicial": "Pendente",
+      "observacao": ""
+    },
+    {
+      "categoria": "Higiene/Banho",
+      "item": "Termômetro clínico digital",
+      "quantidade": 1,
+      "prioridade": "Essencial",
+      "fase": 1,
+      "preco_unitario": 40,
+      "status_inicial": "Pendente",
+      "observacao": "Mais útil que termômetro de banheira."
+    },
+    {
+      "categoria": "Higiene/Banho",
+      "item": "Panos multiuso (fraldinhas de pano)",
+      "quantidade": 6,
+      "prioridade": "Essencial",
+      "fase": 1,
+      "preco_unitario": 12,
+      "status_inicial": "Pendente",
+      "observacao": "Servem para arrotar, limpar e proteger o ombro."
+    },
+    {
+      "categoria": "Quarto/Sono",
+      "item": "Berço com certificação do Inmetro",
+      "quantidade": 1,
+      "prioridade": "Essencial",
+      "fase": 1,
+      "preco_unitario": 700,
+      "status_inicial": "Pendente",
+      "observacao": "Liso e sem enfeites. Berço de acoplar ou mini-berço também servem."
+    },
+    {
+      "categoria": "Quarto/Sono",
+      "item": "Colchão firme, do tamanho exato do berço",
+      "quantidade": 1,
+      "prioridade": "Essencial",
+      "fase": 1,
+      "preco_unitario": 250,
+      "status_inicial": "Pendente",
+      "observacao": "Sem vão entre o colchão e a grade."
+    },
+    {
+      "categoria": "Quarto/Sono",
+      "item": "Lençol com elástico",
+      "quantidade": 3,
+      "prioridade": "Essencial",
+      "fase": 1,
+      "preco_unitario": 40,
+      "status_inicial": "Pendente",
+      "observacao": "Bem justo ao colchão."
+    },
+    {
+      "categoria": "Quarto/Sono",
+      "item": "Saco de dormir (sleep sack) para a estação",
+      "quantidade": 2,
+      "prioridade": "Opcional",
+      "fase": 1,
+      "preco_unitario": 90,
+      "status_inicial": "Pendente",
+      "observacao": "Alternativa a cobertas soltas dentro do berço."
+    },
+    {
+      "categoria": "Quarto/Sono",
+      "item": "Cômoda com trocador, ou trocador portátil",
+      "quantidade": 1,
+      "prioridade": "Opcional",
+      "fase": 1,
+      "preco_unitario": 400,
+      "status_inicial": "Pendente",
+      "observacao": "Na troca, mantenha sempre a mão no bebê."
+    },
+    {
+      "categoria": "Quarto/Sono",
+      "item": "Luz noturna de luz baixa",
+      "quantidade": 1,
+      "prioridade": "Opcional",
+      "fase": 1,
+      "preco_unitario": 40,
+      "status_inicial": "Pendente",
+      "observacao": ""
+    },
+    {
+      "categoria": "Quarto/Sono",
+      "item": "Babá eletrônica simples (só áudio)",
+      "quantidade": 1,
+      "prioridade": "Opcional",
+      "fase": 2,
+      "preco_unitario": 200,
+      "status_inicial": "Pendente",
+      "observacao": "Só se o bebê dormir em outro cômodo."
+    },
+    {
+      "categoria": "Amamentação",
+      "item": "Sutiã de amamentação",
+      "quantidade": 3,
+      "prioridade": "Essencial",
+      "fase": 1,
+      "preco_unitario": 60,
+      "status_inicial": "Pendente",
+      "observacao": ""
+    },
+    {
+      "categoria": "Amamentação",
+      "item": "Camisola ou pijama aberto na frente",
+      "quantidade": 2,
+      "prioridade": "Essencial",
+      "fase": 1,
+      "preco_unitario": 70,
+      "status_inicial": "Pendente",
+      "observacao": ""
+    },
+    {
+      "categoria": "Amamentação",
+      "item": "Absorvente de seio (caixa)",
+      "quantidade": 1,
+      "prioridade": "Opcional",
+      "fase": 1,
+      "preco_unitario": 30,
+      "status_inicial": "Pendente",
+      "observacao": ""
+    },
+    {
+      "categoria": "Amamentação",
+      "item": "Almofada de amamentação",
+      "quantidade": 1,
+      "prioridade": "Opcional",
+      "fase": 1,
+      "preco_unitario": 120,
+      "status_inicial": "Pendente",
+      "observacao": "Travesseiros que você já tem podem quebrar o galho."
+    },
+    {
+      "categoria": "Amamentação",
+      "item": "Poltrona ou cadeira com apoio, para a madrugada",
+      "quantidade": 1,
+      "prioridade": "Opcional",
+      "fase": 2,
+      "preco_unitario": 600,
+      "status_inicial": "Pendente",
+      "observacao": "Uma cadeira confortável que você já tem, com banquinho para os pés, resolve."
+    },
+    {
+      "categoria": "Amamentação",
+      "item": "Creme de lanolina para os mamilos",
+      "quantidade": 1,
+      "prioridade": "Opcional",
+      "fase": 2,
+      "preco_unitario": 45,
+      "status_inicial": "Pendente",
+      "observacao": ""
+    },
+    {
+      "categoria": "Amamentação",
+      "item": "Bomba tira-leite manual",
+      "quantidade": 1,
+      "prioridade": "Opcional",
+      "fase": 2,
+      "preco_unitario": 100,
+      "status_inicial": "Pendente",
+      "observacao": "Compre só se precisar."
+    },
+    {
+      "categoria": "Amamentação",
+      "item": "Potes ou saquinhos para armazenar leite",
+      "quantidade": 1,
+      "prioridade": "Opcional",
+      "fase": 2,
+      "preco_unitario": 40,
+      "status_inicial": "Pendente",
+      "observacao": ""
+    },
+    {
+      "categoria": "Amamentação",
+      "item": "Mamadeira com bico (unidades)",
+      "quantidade": 2,
+      "prioridade": "Opcional",
+      "fase": 2,
+      "preco_unitario": 40,
+      "status_inicial": "Pendente",
+      "observacao": "Só se a rotina pedir; converse com o pediatra."
+    },
+    {
+      "categoria": "Passeio",
+      "item": "Bebê-conforto ou cadeirinha de carro (Inmetro)",
+      "quantidade": 1,
+      "prioridade": "Essencial",
+      "fase": 1,
+      "preco_unitario": 600,
+      "status_inicial": "Pendente",
+      "observacao": "Equipamento de retenção é obrigatório por lei, inclusive na saída da maternidade."
+    },
+    {
+      "categoria": "Passeio",
+      "item": "Carrinho leve e dobrável",
+      "quantidade": 1,
+      "prioridade": "Essencial",
+      "fase": 2,
+      "preco_unitario": 600,
+      "status_inicial": "Pendente",
+      "observacao": "Muita gente ganha no chá. Meça o porta-malas antes."
+    },
+    {
+      "categoria": "Passeio",
+      "item": "Sling ou canguru ergonômico",
+      "quantidade": 1,
+      "prioridade": "Opcional",
+      "fase": 2,
+      "preco_unitario": 150,
+      "status_inicial": "Pendente",
+      "observacao": ""
+    },
+    {
+      "categoria": "Passeio",
+      "item": "Bolsa de passeio",
+      "quantidade": 1,
+      "prioridade": "Opcional",
+      "fase": 1,
+      "preco_unitario": 100,
+      "status_inicial": "Pendente",
+      "observacao": "Uma mochila que você já tem serve."
+    }
+  ]
+}

@@ -1,67 +1,37 @@
+import roupasData from '@/data/roupas.json';
+import mesesData from '@/data/meses.json';
+import comprasData from '@/data/compras.json';
+import {semPlanilha} from './texto';
+// Fonte de verdade dos números e textos: src/data/*.json (cópia de enxoval-minimalista-pacote/.../data).
 export type Climate = 'Quente' | 'Frio';
 export type Status = 'Pendente' | 'Comprado' | 'Ganho em Chá de Bebê';
 export type Profile = { id: string; due_date: string | null; birth_month: number; birth_year: number; laundry_factor: number; budget: number; climate: Climate[]; consent_at: string | null; purchased_access: boolean };
 export type Item = { id: string; category: string; name: string; quantity: number; priority: 'Essencial' | 'Opcional'; phase: number; price: number; note: string; status: Status; clothing_phase: number | null; custom: boolean };
-export const months = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
-export const seasons = ['Verão','Verão','Outono','Outono','Outono','Inverno','Inverno','Inverno','Primavera','Primavera','Primavera','Verão'];
-export const defaultClimate: Climate[] = ['Quente','Quente','Frio','Frio','Frio','Frio','Frio','Frio','Quente','Quente','Quente','Quente'];
-export const laundry = [{ label:'Todo dia', factor:0.8 },{ label:'A cada 2 dias',factor:1 },{ label:'2x por semana',factor:1.25 }];
-export const pieces = [
-  { name:'Body manga curta', tip:'Gola envelope: se vazar, sai pelos pés. Evite botão de pressão nas costas.', hot:[4,6,5,4], cold:[1,3,2,2] },
-  { name:'Body manga longa', tip:'Gola envelope: se vazar, sai pelos pés. Evite botão de pressão nas costas.', hot:[2,2,2,2], cold:[4,6,5,4] },
-  { name:'Mijão com pé', tip:'Fecho na frente e pé sem costura saliente.', hot:[1,2,2,1], cold:[3,5,4,3] },
-  { name:'Mijão sem pé (calça)', tip:'Cós macio, sem elástico apertado.', hot:[2,3,3,3], cold:[1,1,1,1] },
-  { name:'Macacão com zíper duplo', tip:'Zíper de dois sentidos: abre de baixo para cima.', hot:[3,4,3,3], cold:[3,5,4,3] },
-  { name:'Meias (pares)', tip:'Compre todas iguais.', hot:[2,3,3,3], cold:[4,6,5,4] },
-];
-export const sizes = [{name:'RN',offset:0,age:'0 a 1 mês',phase:1},{name:'P',offset:2,age:'1 a 3 meses',phase:1},{name:'M',offset:5,age:'3 a 6 meses',phase:2},{name:'G',offset:8,age:'6 a 9 meses',phase:2}];
+type SizeName = 'RN'|'P'|'M'|'G';
+type Roupas = { tamanhos: SizeName[]; fase: Record<SizeName,number>; deslocamento_meses: Record<SizeName,number>; idade_aproximada: Record<SizeName,string>; base_quente: Record<string,number[]>; base_frio: Record<string,number[]>; fatores_lavagem: Record<string,number>; dicas_pecas: Record<string,string> };
+const roupas = roupasData as Roupas;
+const meses = mesesData as { mes: string; estacao: string; clima: Climate }[];
+export const months = meses.map(m=>m.mes);
+export const seasons = meses.map(m=>m.estacao);
+export const defaultClimate: Climate[] = meses.map(m=>m.clima);
+export const laundry = Object.entries(roupas.fatores_lavagem).map(([label,factor])=>({label,factor}));
+export const pieces = Object.keys(roupas.base_quente).map(name=>({name,tip:roupas.dicas_pecas[name]??'',hot:roupas.base_quente[name]??[],cold:roupas.base_frio[name]??[]}));
+export const sizes = roupas.tamanhos.map(name=>({name,offset:roupas.deslocamento_meses[name],age:roupas.idade_aproximada[name],phase:roupas.fase[name]}));
 export function calculateClothes(month: number, factor: number, climate = defaultClimate) {
   return sizes.map((size,index) => {
     const useMonth = (month - 1 + size.offset) % 12;
     const weather = climate[useMonth] ?? defaultClimate[useMonth] ?? 'Frio';
-    const quantities = pieces.map(piece => Math.ceil(Number(((weather === 'Quente' ? piece.hot[index] : piece.cold[index]) ?? 0) * factor).toFixed(4) as unknown as number));
-    // Round the multiplication before ceiling to avoid floating-point boundary errors.
+    // qtd = ceil(round(base × fator, 4)): arredonda antes de subir para evitar erro de ponto flutuante.
     const counts = pieces.map(piece => Math.ceil(Math.round(((weather === 'Quente' ? piece.hot[index] : piece.cold[index]) ?? 0) * factor * 10000) / 10000));
     return {...size, month:useMonth+1, season:seasons[useMonth] ?? '', climate:weather, quantities:counts,total:counts.reduce((a,b)=>a+b,0)};
   });
 }
-export const categories = ['Roupas','Higiene/Banho','Quarto/Sono','Amamentação','Passeio'];
-type Seed = [string,string,number,'Essencial'|'Opcional',number,number,string?];
-const seeds: Seed[] = [
- ['Roupas','Roupas RN + P (peças)',36,'Essencial',1,22,'Lave tudo com sabão neutro antes do parto'],
- ['Roupas','Roupas M + G (peças)',35,'Essencial',2,25,'Compre depois ou peça no chá de bebê'],
- ['Higiene/Banho','Banheira simples',1,'Essencial',1,80,'Dispensa suporte e trocador acoplados'],
- ['Higiene/Banho','Toalha de banho com capuz',2,'Essencial',1,40],
- ['Higiene/Banho','Fraldas RN (pacote)',2,'Essencial',1,35,'Compre pouco: o bebê pode nascer grande'],
- ['Higiene/Banho','Fraldas P (pacote)',3,'Essencial',2,40,'Compre quando souber o peso'],
- ['Higiene/Banho','Lenço umedecido sem perfume (pacote)',3,'Essencial',1,15],
- ['Higiene/Banho','Sabonete líquido neutro',1,'Essencial',1,25],
- ['Higiene/Banho','Pomada para assadura',1,'Essencial',1,30,'Peça a indicação do pediatra'],
- ['Higiene/Banho','Cortador de unha ou lixa para bebê',1,'Essencial',1,20],
- ['Higiene/Banho','Termômetro clínico digital',1,'Essencial',1,40],
- ['Higiene/Banho','Panos multiuso (fraldinhas de pano)',6,'Essencial',1,12],
- ['Quarto/Sono','Berço com certificação do Inmetro',1,'Essencial',1,700,'Liso e sem enfeites'],
- ['Quarto/Sono','Colchão firme, do tamanho exato do berço',1,'Essencial',1,250,'Sem vão entre o colchão e a grade'],
- ['Quarto/Sono','Lençol com elástico',3,'Essencial',1,40],
- ['Quarto/Sono','Saco de dormir (sleep sack) para a estação',2,'Opcional',1,90,'Alternativa a cobertas soltas no berço'],
- ['Quarto/Sono','Cômoda com trocador, ou trocador portátil',1,'Opcional',1,400],
- ['Quarto/Sono','Luz noturna de luz baixa',1,'Opcional',1,40],
- ['Quarto/Sono','Babá eletrônica simples (só áudio)',1,'Opcional',2,200],
- ['Amamentação','Sutiã de amamentação',3,'Essencial',1,60],
- ['Amamentação','Camisola ou pijama aberto na frente',2,'Essencial',1,70],
- ['Amamentação','Absorvente de seio (caixa)',1,'Opcional',1,30],
- ['Amamentação','Almofada de amamentação',1,'Opcional',1,120],
- ['Amamentação','Poltrona ou cadeira com apoio para a madrugada',1,'Opcional',2,600],
- ['Amamentação','Creme de lanolina para os mamilos',1,'Opcional',2,45],
- ['Amamentação','Bomba tira-leite manual',1,'Opcional',2,100,'Compre só se precisar'],
- ['Amamentação','Potes ou saquinhos para armazenar leite',1,'Opcional',2,40],
- ['Amamentação','Mamadeira com bico',2,'Opcional',2,40],
- ['Passeio','Bebê-conforto ou cadeirinha de carro (Inmetro)',1,'Essencial',1,600,'Obrigatório por lei, inclusive na saída da maternidade'],
- ['Passeio','Carrinho leve e dobrável',1,'Essencial',2,600,'Muita gente ganha no chá'],
- ['Passeio','Sling ou canguru ergonômico',1,'Opcional',2,150],
- ['Passeio','Bolsa de passeio',1,'Opcional',1,100,'Uma mochila que você já tem serve'],
-];
-export const initialItems: Item[] = seeds.map(([category,name,quantity,priority,phase,price,note],i)=>({id:`base-${i+1}`,category,name,quantity,priority,phase,price,note:note ?? '',status:'Pendente',clothing_phase:category==='Roupas'?phase:null,custom:false}));
+type ItemCompra = { categoria: string; item: string; quantidade: number | string; prioridade: 'Essencial'|'Opcional'; fase: number; preco_unitario: number; status_inicial: Status; observacao: string };
+const itensCompra = comprasData.itens as ItemCompra[];
+export const categories = [...new Set(itensCompra.map(i=>i.categoria))];
+const fasePorCalculadora: Record<string,number> = {calculadora_fase1:1,calculadora_fase2:2};
+// Itens iniciais do painel de compras. Roupas: a quantidade vem da calculadora (effectiveItems).
+export const initialItems: Item[] = itensCompra.map((it,i)=>{const clothing=typeof it.quantidade==='string'?fasePorCalculadora[it.quantidade]??null:null;return {id:`base-${i+1}`,category:it.categoria,name:semPlanilha(it.item),quantity:typeof it.quantidade==='number'?it.quantidade:0,priority:it.prioridade,phase:it.fase,price:it.preco_unitario,note:semPlanilha(it.observacao),status:it.status_inicial,clothing_phase:clothing,custom:false};});
 export const demoProfile: Profile = {id:'demo',due_date:null,birth_month:7,birth_year:2027,laundry_factor:1,budget:5000,climate:defaultClimate,consent_at:null,purchased_access:false};
 export function effectiveItems(items: Item[], clothes: ReturnType<typeof calculateClothes>) { return items.map(item=>({...item,quantity:item.clothing_phase ? clothes.filter(c=>c.phase===item.clothing_phase).reduce((a,c)=>a+c.total,0) : item.quantity})); }
 export function shoppingSummary(items: Item[], budget:number) {
