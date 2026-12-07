@@ -1,0 +1,117 @@
+{
+  "tamanhos": [
+    "RN",
+    "P",
+    "M",
+    "G"
+  ],
+  "fase": {
+    "RN": 1,
+    "P": 1,
+    "M": 2,
+    "G": 2
+  },
+  "deslocamento_meses": {
+    "RN": 0,
+    "P": 2,
+    "M": 5,
+    "G": 8
+  },
+  "idade_aproximada": {
+    "RN": "0 a 1 mês",
+    "P": "1 a 3 meses",
+    "M": "3 a 6 meses",
+    "G": "6 a 9 meses"
+  },
+  "base_quente": {
+    "Body manga curta": [
+      4,
+      6,
+      5,
+      4
+    ],
+    "Body manga longa": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "Mijão com pé": [
+      1,
+      2,
+      2,
+      1
+    ],
+    "Mijão sem pé (calça)": [
+      2,
+      3,
+      3,
+      3
+    ],
+    "Macacão com zíper duplo": [
+      3,
+      4,
+      3,
+      3
+    ],
+    "Meias (pares)": [
+      2,
+      3,
+      3,
+      3
+    ]
+  },
+  "base_frio": {
+    "Body manga curta": [
+      1,
+      3,
+      2,
+      2
+    ],
+    "Body manga longa": [
+      4,
+      6,
+      5,
+      4
+    ],
+    "Mijão com pé": [
+      3,
+      5,
+      4,
+      3
+    ],
+    "Mijão sem pé (calça)": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "Macacão com zíper duplo": [
+      3,
+      5,
+      4,
+      3
+    ],
+    "Meias (pares)": [
+      4,
+      6,
+      5,
+      4
+    ]
+  },
+  "fatores_lavagem": {
+    "Todo dia": 0.8,
+    "A cada 2 dias": 1,
+    "2x por semana": 1.25
+  },
+  "fator_padrao": "A cada 2 dias",
+  "formula": "qtd = ceil(round(base * fator, 4)); clima vem do MES DE USO = (mes_parto + deslocamento) mod 12",
+  "dicas_pecas": {
+    "Body manga curta": "Gola envelope: em caso de vazamento, o body sai pelos pés, sem passar pela cabeça.",
+    "Body manga longa": "Prefira a “luva” dobrável nas mangas (evita arranhões) e fuja de botões de pressão nas costas.",
+    "Mijão com pé": "Fecho na frente (zíper ou botões grandes) e pé sem costura que machuque.",
+    "Mijão sem pé (calça)": "Cós macio, sem elástico apertado. Combina com body e com meias.",
+    "Macacão com zíper duplo": "Zíper de dois sentidos é vida: abre de baixo para cima e a troca de fralda não despe o bebê todo.",
+    "Meias (pares)": "Compre todas iguais: perdeu uma, o par seguinte serve. Acaba o drama de meia desparelhada."
+  }
+}
