@@ -18,6 +18,14 @@ export function avisoRenovacaoVisivel(expiraEm:string|null|undefined,dispensadoE
  if(dispensadoEm){const desde=agora.getTime()-new Date(dispensadoEm).getTime();if(desde>=0&&desde<AVISO_DISPENSA_DIAS*DIA_MS)return false;}
  return true;
 }
+export const DIAS_RETENCAO_APOS_EXPIRAR=90;
+/** Data de corte do job de retenção: quem expirou antes dela tem os dados apagados. */
+export function corteRetencao(agora:Date,dias=DIAS_RETENCAO_APOS_EXPIRAR){return new Date(agora.getTime()-dias*DIA_MS);}
+/** Conta expirada (ou reembolsada) há mais de 90 dias, sem renovação. Sem data de expiração, nunca entra. */
+export function deveApagarDados(expiraEm:string|null|undefined,agora:Date,dias=DIAS_RETENCAO_APOS_EXPIRAR){
+ if(!expiraEm)return false;
+ return new Date(expiraEm).getTime()<corteRetencao(agora,dias).getTime();
+}
 export type MotivoBloqueio='sem_compra'|'expirado'|'reembolsado'|'bloqueado';
 /** Por que o acesso está fechado (null = liberado). Separa "nunca comprou" de "acesso terminou". */
 export function motivoBloqueio(free:boolean,buyer:CompradorAcesso|null,agora:Date=new Date()):MotivoBloqueio|null{

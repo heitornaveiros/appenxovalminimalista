@@ -21,6 +21,7 @@ import { Route as MaisRouteImport } from './routes/mais'
 import { Route as PerfilRouteImport } from './routes/perfil'
 import { Route as RoupasRouteImport } from './routes/roupas'
 import { Route as ApiPublicWebhookCompraRouteImport } from './routes/api/public/webhook-compra'
+import { Route as ApiPublicCronRetencaoDadosRouteImport } from './routes/api/public/cron/retencao-dados'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -82,6 +83,12 @@ const ApiPublicWebhookCompraRoute = ApiPublicWebhookCompraRouteImport.update({
   path: '/api/public/webhook-compra',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicCronRetencaoDadosRoute =
+  ApiPublicCronRetencaoDadosRouteImport.update({
+    id: '/api/public/cron/retencao-dados',
+    path: '/api/public/cron/retencao-dados',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -96,6 +103,7 @@ export interface FileRoutesByFullPath {
   '/perfil': typeof PerfilRoute
   '/roupas': typeof RoupasRoute
   '/api/public/webhook-compra': typeof ApiPublicWebhookCompraRoute
+  '/api/public/cron/retencao-dados': typeof ApiPublicCronRetencaoDadosRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -110,6 +118,7 @@ export interface FileRoutesByTo {
   '/perfil': typeof PerfilRoute
   '/roupas': typeof RoupasRoute
   '/api/public/webhook-compra': typeof ApiPublicWebhookCompraRoute
+  '/api/public/cron/retencao-dados': typeof ApiPublicCronRetencaoDadosRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -125,6 +134,7 @@ export interface FileRoutesById {
   '/perfil': typeof PerfilRoute
   '/roupas': typeof RoupasRoute
   '/api/public/webhook-compra': typeof ApiPublicWebhookCompraRoute
+  '/api/public/cron/retencao-dados': typeof ApiPublicCronRetencaoDadosRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -141,6 +151,7 @@ export interface FileRouteTypes {
     | '/perfil'
     | '/roupas'
     | '/api/public/webhook-compra'
+    | '/api/public/cron/retencao-dados'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -155,6 +166,7 @@ export interface FileRouteTypes {
     | '/perfil'
     | '/roupas'
     | '/api/public/webhook-compra'
+    | '/api/public/cron/retencao-dados'
   id:
     | '__root__'
     | '/'
@@ -169,6 +181,7 @@ export interface FileRouteTypes {
     | '/perfil'
     | '/roupas'
     | '/api/public/webhook-compra'
+    | '/api/public/cron/retencao-dados'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -184,6 +197,7 @@ export interface RootRouteChildren {
   PerfilRoute: typeof PerfilRoute
   RoupasRoute: typeof RoupasRoute
   ApiPublicWebhookCompraRoute: typeof ApiPublicWebhookCompraRoute
+  ApiPublicCronRetencaoDadosRoute: typeof ApiPublicCronRetencaoDadosRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -272,6 +286,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicWebhookCompraRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/cron/retencao-dados': {
+      id: '/api/public/cron/retencao-dados'
+      path: '/api/public/cron/retencao-dados'
+      fullPath: '/api/public/cron/retencao-dados'
+      preLoaderRoute: typeof ApiPublicCronRetencaoDadosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -288,6 +309,7 @@ const rootRouteChildren: RootRouteChildren = {
   PerfilRoute: PerfilRoute,
   RoupasRoute: RoupasRoute,
   ApiPublicWebhookCompraRoute: ApiPublicWebhookCompraRoute,
+  ApiPublicCronRetencaoDadosRoute: ApiPublicCronRetencaoDadosRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
