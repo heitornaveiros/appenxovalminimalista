@@ -1,0 +1,35 @@
+{
+  "configVersion": 0,
+  "apple": {
+    "info": {
+      "en-US": {
+        "title": "Enxoval Minimalista do Bebê",
+        "subtitle": "Lista e roupas sem exagero",
+        "description": "Monte o enxoval do seu bebê com calma e só com o necessário. O Enxoval Minimalista calcula quantas roupas de cada tamanho fazem sentido para a época do nascimento e para a sua rotina de lavagem, e organiza as compras dentro do seu orçamento.\n\nO que você encontra:\n\n- Início: os próximos itens da sua lista e quanto do orçamento já foi usado.\n- Roupas: quantidades sugeridas por fase, descontando o que você já tem.\n- Compras: lista por categoria, com prioridade, para marcar o que já comprou e incluir itens seus.\n- Anti-Enxoval: 15 compras comuns que costumam ser dispensáveis, para você decidir o que evitar e ver quanto pode economizar.\n- Perfil: data prevista do parto, frequência de lavagem e orçamento.\n\nConteúdo informativo. Não substitui o pediatra e o obstetra.",
+        "keywords": [
+          "gestante",
+          "gravidez",
+          "maternidade",
+          "recém-nascido",
+          "checklist",
+          "compras",
+          "orçamento",
+          "economia",
+          "mamãe",
+          "chá"
+        ],
+        "promoText": "Calcule as roupas do bebê por fase, organize as compras dentro do orçamento e veja o que dá para evitar no Anti-Enxoval.",
+        "privacyPolicyUrl": "https://enxovalminimalista.lovable.app/privacidade"
+      }
+    }
+  },
+  "play": {
+    "info": {
+      "en-US": {
+        "title": "Enxoval Minimalista do Bebê",
+        "shortDescription": "Monte o enxoval do bebê só com o necessário: roupas, compras e orçamento.",
+        "fullDescription": "O Enxoval Minimalista ajuda a montar o enxoval do bebê sem exageros. O app calcula quantas roupas de cada tamanho fazem sentido para o mês do nascimento e para a sua rotina de lavagem, e organiza a lista de compras dentro do seu orçamento.\n\nNa tela Roupas você vê a quantidade sugerida de peças para cada fase, do recém-nascido aos primeiros meses, e informa o que já tem para comprar apenas o que falta.\n\nNa lista de Compras os itens do enxoval aparecem por categoria e prioridade. Marque o que já comprou, inclua itens seus e acompanhe quanto do orçamento já foi comprometido.\n\nO Anti-Enxoval reúne 15 compras comuns que costumam ser dispensáveis. Você decide o que vai evitar e vê quanto pode economizar.\n\nNo perfil você ajusta a data prevista do parto, a frequência de lavagem e o orçamento, e todos os cálculos acompanham.\n\nConteúdo informativo. Não substitui o pediatra e o obstetra."
+      }
+    }
+  }
+}

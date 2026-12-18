@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "App Enxoval Minimalista",
+    "name": "Enxoval Minimalista",
     "slug": "p4e958bf874d64ccfba5710a9ba5bbc53",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -32,7 +32,11 @@
       "expo-secure-store"
     ],
     "android": {
-      "package": "app.appenxovalminimalista.m7k7ck"
+      "package": "app.appenxovalminimalista.m7k7ck",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#EEF3F0"
+      }
     }
   }
 }
