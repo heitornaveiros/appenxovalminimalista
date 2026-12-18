@@ -1,0 +1,62 @@
+[
+  {
+    "mes": "Janeiro",
+    "estacao": "Verão",
+    "clima": "Quente"
+  },
+  {
+    "mes": "Fevereiro",
+    "estacao": "Verão",
+    "clima": "Quente"
+  },
+  {
+    "mes": "Março",
+    "estacao": "Outono",
+    "clima": "Frio"
+  },
+  {
+    "mes": "Abril",
+    "estacao": "Outono",
+    "clima": "Frio"
+  },
+  {
+    "mes": "Maio",
+    "estacao": "Outono",
+    "clima": "Frio"
+  },
+  {
+    "mes": "Junho",
+    "estacao": "Inverno",
+    "clima": "Frio"
+  },
+  {
+    "mes": "Julho",
+    "estacao": "Inverno",
+    "clima": "Frio"
+  },
+  {
+    "mes": "Agosto",
+    "estacao": "Inverno",
+    "clima": "Frio"
+  },
+  {
+    "mes": "Setembro",
+    "estacao": "Primavera",
+    "clima": "Quente"
+  },
+  {
+    "mes": "Outubro",
+    "estacao": "Primavera",
+    "clima": "Quente"
+  },
+  {
+    "mes": "Novembro",
+    "estacao": "Primavera",
+    "clima": "Quente"
+  },
+  {
+    "mes": "Dezembro",
+    "estacao": "Verão",
+    "clima": "Quente"
+  }
+]

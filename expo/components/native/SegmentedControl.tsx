@@ -38,7 +38,7 @@ export function SegmentedControl<T extends string>({
               <Text
                 className={cn(
                   "text-[13px]",
-                  selected ? "font-semibold text-foreground" : "text-foreground",
+                  selected ? "font-corpo-forte text-foreground" : "font-corpo text-foreground",
                 )}
               >
                 {o.label}

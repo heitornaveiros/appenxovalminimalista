@@ -35,3 +35,5 @@ use the editor.
 - Keep payment webhook mapping in a pure module, with a secret-checked public server route, so provider formats can change independently.
 - Store PDFs and MP3s privately; issue short-lived signed download/upload URLs only after checking entitlement or administration.
 - Generate offline caching through vite-plugin-pwa with a single preview-safe registration wrapper; never cache RPC responses or admin HTML.
+- The phone app lives in `expo/` and reaches account data only through operations under `src/routes/api/public/` declared with `apiHandlers`; never direct table calls, so installed builds survive schema changes.
+- Business rules shared by web and phone live in `src/lib/*.server.ts` (`workspace.server.ts`, `content.server.ts`); server functions and phone routes are thin wrappers, so both apps enforce the same access checks.

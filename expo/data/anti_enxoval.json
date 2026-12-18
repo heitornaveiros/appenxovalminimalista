@@ -1,0 +1,122 @@
+[
+  {
+    "n": 1,
+    "ralo": "Kit de berço com protetores e almofadas",
+    "tipo": "Segurança",
+    "por_que_riscar": "Protetores laterais, almofadas e bichinhos dentro do berço são desaconselhados por pediatras por risco de sufocamento. Ainda juntam poeira e raramente combinam com o resto.",
+    "o_que_fazer": "Berço liso, colchão firme e lençol bem justo. Se quiser decoração, coloque na parede, longe do berço.",
+    "preco_referencia": 400
+  },
+  {
+    "n": 2,
+    "ralo": "Ninho redutor ou almofadado para o bebê dormir",
+    "tipo": "Segurança",
+    "por_que_riscar": "Superfícies macias e com bordas altas não são recomendadas para o sono: o bebê pode ficar com o rosto afundado.",
+    "o_que_fazer": "Dormir no berço firme e vazio. Para o bebê acordado e sob olhar constante, um tapete macio no chão basta.",
+    "preco_referencia": 180
+  },
+  {
+    "n": 3,
+    "ralo": "Posicionadores e travesseiros de sono",
+    "tipo": "Segurança",
+    "por_que_riscar": "Cunhas, rolinhos e travesseiros para “manter o bebê de lado” ou “evitar refluxo” não são recomendados nas orientações de sono seguro.",
+    "o_que_fazer": "Bebê de barriga para cima, em superfície plana e firme. Refluxo é assunto para o pediatra.",
+    "preco_referencia": 120
+  },
+  {
+    "n": 4,
+    "ralo": "Aquecedor de lenço umedecido",
+    "tipo": "Dinheiro",
+    "por_que_riscar": "Ocupa espaço, usa tomada e costuma ressecar os lenços. O bebê não precisa de lenço morno.",
+    "o_que_fazer": "Lenço sem perfume em temperatura ambiente, ou algodão com água morna na hora.",
+    "preco_referencia": 150
+  },
+  {
+    "n": 5,
+    "ralo": "Sapatos rígidos de recém-nascido",
+    "tipo": "Dinheiro",
+    "por_que_riscar": "O bebê não anda e vive com os pés encolhidos. Sapato duro incomoda e é descartado em semanas.",
+    "o_que_fazer": "Meias e botinhas de tecido macio, só para dias frios.",
+    "preco_referencia": 90
+  },
+  {
+    "n": 6,
+    "ralo": "Termômetro de banheira sofisticado",
+    "tipo": "Dinheiro",
+    "por_que_riscar": "Quase ninguém usa depois da primeira semana. O banho é curto e a água se testa com o dorso do cotovelo ou da mão.",
+    "o_que_fazer": "Se quiser precisão, um modelo simples e barato é suficiente.",
+    "preco_referencia": 60
+  },
+  {
+    "n": 7,
+    "ralo": "Excesso de bodies tamanho RN",
+    "tipo": "Dinheiro",
+    "por_que_riscar": "O bebê passa pelo RN em poucas semanas. Quinze a vinte peças viram roupa lacrada ou usada duas vezes.",
+    "o_que_fazer": "Use a Aba 1: poucas peças RN, mais peças P, e deixe M e G para o chá de bebê e para a Fase 2.",
+    "preco_referencia": 400
+  },
+  {
+    "n": 8,
+    "ralo": "Banheira de luxo com trocador e suporte acoplados",
+    "tipo": "Dinheiro",
+    "por_que_riscar": "Ocupa espaço e custa muito mais, para um uso curto.",
+    "o_que_fazer": "Banheira simples apoiada em superfície estável, e um trocador portátil.",
+    "preco_referencia": 250
+  },
+  {
+    "n": 9,
+    "ralo": "Esterilizador elétrico de mamadeira",
+    "tipo": "Dinheiro",
+    "por_que_riscar": "Só compensa para quem usa mamadeira todos os dias. Para os demais, fica na prateleira.",
+    "o_que_fazer": "Fervura em panela exclusiva, conforme orientação do fabricante da mamadeira.",
+    "preco_referencia": 200
+  },
+  {
+    "n": 10,
+    "ralo": "Aspirador nasal elétrico",
+    "tipo": "Praticidade",
+    "por_que_riscar": "Caro e difícil de higienizar, e nos primeiros dias o bebê raramente precisa. A limpeza do nariz costuma ser feita com soro fisiológico, conforme o pediatra.",
+    "o_que_fazer": "Soro fisiológico e a técnica ensinada pelo pediatra. Um aspirador manual simples, só se precisar.",
+    "preco_referencia": 200
+  },
+  {
+    "n": 11,
+    "ralo": "Babá eletrônica com câmera Wi-Fi de última geração",
+    "tipo": "Dinheiro",
+    "por_que_riscar": "Nos primeiros meses a orientação é o bebê dormir no mesmo quarto dos pais (sem dividir a cama), então a câmera fica sem função.",
+    "o_que_fazer": "Berço no quarto do casal. Se precisar depois, um modelo simples de áudio.",
+    "preco_referencia": 500
+  },
+  {
+    "n": 12,
+    "ralo": "Kit completo de decoração temática",
+    "tipo": "Dinheiro",
+    "por_que_riscar": "Quadros, tapetes, cortinas e puffs combinando custam mais que o berço e são trocados quando o bebê vira criança.",
+    "o_que_fazer": "Uma ou duas peças de afeto e uma paleta neutra. O resto você completa com calma na Fase 2.",
+    "preco_referencia": 800
+  },
+  {
+    "n": 13,
+    "ralo": "Balanço ou cadeira de descanso elétrica de última geração",
+    "tipo": "Dinheiro",
+    "por_que_riscar": "Cara e usada por poucos meses. Superfícies inclinadas também não são indicadas para o bebê dormir.",
+    "o_que_fazer": "Colo, sling, ou o bebê-conforto que você já terá, só com o bebê acordado e sob supervisão.",
+    "preco_referencia": 700
+  },
+  {
+    "n": 14,
+    "ralo": "Roupas de passeio e “looks” de festa",
+    "tipo": "Praticidade",
+    "por_que_riscar": "Botões nas costas, laços e tecidos rígidos viram problema às 3 da manhã, e o bebê cresce antes de usar.",
+    "o_que_fazer": "Macacões com zíper de dois sentidos servem para passeio, visita e foto.",
+    "preco_referencia": 250
+  },
+  {
+    "n": 15,
+    "ralo": "Estoque de fraldas e lenços RN",
+    "tipo": "Dinheiro",
+    "por_que_riscar": "Ninguém prevê o peso de nascimento, e o bebê sai do RN rápido. Pacote sobrando é desperdício.",
+    "o_que_fazer": "Leve 1 ou 2 pacotes RN e compre o P conforme o peso e o ritmo do bebê.",
+    "preco_referencia": 210
+  }
+]

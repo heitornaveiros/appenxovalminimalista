@@ -20,6 +20,14 @@ import { Route as InicioRouteImport } from './routes/inicio'
 import { Route as MaisRouteImport } from './routes/mais'
 import { Route as PerfilRouteImport } from './routes/perfil'
 import { Route as RoupasRouteImport } from './routes/roupas'
+import { Route as ApiPublicAntiEnxovalRouteImport } from './routes/api/public/anti-enxoval'
+import { Route as ApiPublicAudiosRouteImport } from './routes/api/public/audios'
+import { Route as ApiPublicBibliotecaRouteImport } from './routes/api/public/biblioteca'
+import { Route as ApiPublicComprasRouteImport } from './routes/api/public/compras'
+import { Route as ApiPublicEnxovalRouteImport } from './routes/api/public/enxoval'
+import { Route as ApiPublicPerfilRouteImport } from './routes/api/public/perfil'
+import { Route as ApiPublicRoupasRouteImport } from './routes/api/public/roupas'
+import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
 import { Route as ApiPublicWebhookCompraRouteImport } from './routes/api/public/webhook-compra'
 import { Route as ApiPublicCronRetencaoDadosRouteImport } from './routes/api/public/cron/retencao-dados'
 
@@ -78,6 +86,46 @@ const RoupasRoute = RoupasRouteImport.update({
   path: '/roupas',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicAntiEnxovalRoute = ApiPublicAntiEnxovalRouteImport.update({
+  id: '/api/public/anti-enxoval',
+  path: '/api/public/anti-enxoval',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicAudiosRoute = ApiPublicAudiosRouteImport.update({
+  id: '/api/public/audios',
+  path: '/api/public/audios',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicBibliotecaRoute = ApiPublicBibliotecaRouteImport.update({
+  id: '/api/public/biblioteca',
+  path: '/api/public/biblioteca',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicComprasRoute = ApiPublicComprasRouteImport.update({
+  id: '/api/public/compras',
+  path: '/api/public/compras',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicEnxovalRoute = ApiPublicEnxovalRouteImport.update({
+  id: '/api/public/enxoval',
+  path: '/api/public/enxoval',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicPerfilRoute = ApiPublicPerfilRouteImport.update({
+  id: '/api/public/perfil',
+  path: '/api/public/perfil',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicRoupasRoute = ApiPublicRoupasRouteImport.update({
+  id: '/api/public/roupas',
+  path: '/api/public/roupas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicVersionRoute = ApiPublicVersionRouteImport.update({
+  id: '/api/public/version',
+  path: '/api/public/version',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicWebhookCompraRoute = ApiPublicWebhookCompraRouteImport.update({
   id: '/api/public/webhook-compra',
   path: '/api/public/webhook-compra',
@@ -102,6 +150,14 @@ export interface FileRoutesByFullPath {
   '/mais': typeof MaisRoute
   '/perfil': typeof PerfilRoute
   '/roupas': typeof RoupasRoute
+  '/api/public/anti-enxoval': typeof ApiPublicAntiEnxovalRoute
+  '/api/public/audios': typeof ApiPublicAudiosRoute
+  '/api/public/biblioteca': typeof ApiPublicBibliotecaRoute
+  '/api/public/compras': typeof ApiPublicComprasRoute
+  '/api/public/enxoval': typeof ApiPublicEnxovalRoute
+  '/api/public/perfil': typeof ApiPublicPerfilRoute
+  '/api/public/roupas': typeof ApiPublicRoupasRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
   '/api/public/webhook-compra': typeof ApiPublicWebhookCompraRoute
   '/api/public/cron/retencao-dados': typeof ApiPublicCronRetencaoDadosRoute
 }
@@ -117,6 +173,14 @@ export interface FileRoutesByTo {
   '/mais': typeof MaisRoute
   '/perfil': typeof PerfilRoute
   '/roupas': typeof RoupasRoute
+  '/api/public/anti-enxoval': typeof ApiPublicAntiEnxovalRoute
+  '/api/public/audios': typeof ApiPublicAudiosRoute
+  '/api/public/biblioteca': typeof ApiPublicBibliotecaRoute
+  '/api/public/compras': typeof ApiPublicComprasRoute
+  '/api/public/enxoval': typeof ApiPublicEnxovalRoute
+  '/api/public/perfil': typeof ApiPublicPerfilRoute
+  '/api/public/roupas': typeof ApiPublicRoupasRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
   '/api/public/webhook-compra': typeof ApiPublicWebhookCompraRoute
   '/api/public/cron/retencao-dados': typeof ApiPublicCronRetencaoDadosRoute
 }
@@ -133,6 +197,14 @@ export interface FileRoutesById {
   '/mais': typeof MaisRoute
   '/perfil': typeof PerfilRoute
   '/roupas': typeof RoupasRoute
+  '/api/public/anti-enxoval': typeof ApiPublicAntiEnxovalRoute
+  '/api/public/audios': typeof ApiPublicAudiosRoute
+  '/api/public/biblioteca': typeof ApiPublicBibliotecaRoute
+  '/api/public/compras': typeof ApiPublicComprasRoute
+  '/api/public/enxoval': typeof ApiPublicEnxovalRoute
+  '/api/public/perfil': typeof ApiPublicPerfilRoute
+  '/api/public/roupas': typeof ApiPublicRoupasRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
   '/api/public/webhook-compra': typeof ApiPublicWebhookCompraRoute
   '/api/public/cron/retencao-dados': typeof ApiPublicCronRetencaoDadosRoute
 }
@@ -150,6 +222,14 @@ export interface FileRouteTypes {
     | '/mais'
     | '/perfil'
     | '/roupas'
+    | '/api/public/anti-enxoval'
+    | '/api/public/audios'
+    | '/api/public/biblioteca'
+    | '/api/public/compras'
+    | '/api/public/enxoval'
+    | '/api/public/perfil'
+    | '/api/public/roupas'
+    | '/api/public/version'
     | '/api/public/webhook-compra'
     | '/api/public/cron/retencao-dados'
   fileRoutesByTo: FileRoutesByTo
@@ -165,6 +245,14 @@ export interface FileRouteTypes {
     | '/mais'
     | '/perfil'
     | '/roupas'
+    | '/api/public/anti-enxoval'
+    | '/api/public/audios'
+    | '/api/public/biblioteca'
+    | '/api/public/compras'
+    | '/api/public/enxoval'
+    | '/api/public/perfil'
+    | '/api/public/roupas'
+    | '/api/public/version'
     | '/api/public/webhook-compra'
     | '/api/public/cron/retencao-dados'
   id:
@@ -180,6 +268,14 @@ export interface FileRouteTypes {
     | '/mais'
     | '/perfil'
     | '/roupas'
+    | '/api/public/anti-enxoval'
+    | '/api/public/audios'
+    | '/api/public/biblioteca'
+    | '/api/public/compras'
+    | '/api/public/enxoval'
+    | '/api/public/perfil'
+    | '/api/public/roupas'
+    | '/api/public/version'
     | '/api/public/webhook-compra'
     | '/api/public/cron/retencao-dados'
   fileRoutesById: FileRoutesById
@@ -196,6 +292,14 @@ export interface RootRouteChildren {
   MaisRoute: typeof MaisRoute
   PerfilRoute: typeof PerfilRoute
   RoupasRoute: typeof RoupasRoute
+  ApiPublicAntiEnxovalRoute: typeof ApiPublicAntiEnxovalRoute
+  ApiPublicAudiosRoute: typeof ApiPublicAudiosRoute
+  ApiPublicBibliotecaRoute: typeof ApiPublicBibliotecaRoute
+  ApiPublicComprasRoute: typeof ApiPublicComprasRoute
+  ApiPublicEnxovalRoute: typeof ApiPublicEnxovalRoute
+  ApiPublicPerfilRoute: typeof ApiPublicPerfilRoute
+  ApiPublicRoupasRoute: typeof ApiPublicRoupasRoute
+  ApiPublicVersionRoute: typeof ApiPublicVersionRoute
   ApiPublicWebhookCompraRoute: typeof ApiPublicWebhookCompraRoute
   ApiPublicCronRetencaoDadosRoute: typeof ApiPublicCronRetencaoDadosRoute
 }
@@ -279,6 +383,62 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RoupasRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/anti-enxoval': {
+      id: '/api/public/anti-enxoval'
+      path: '/api/public/anti-enxoval'
+      fullPath: '/api/public/anti-enxoval'
+      preLoaderRoute: typeof ApiPublicAntiEnxovalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/audios': {
+      id: '/api/public/audios'
+      path: '/api/public/audios'
+      fullPath: '/api/public/audios'
+      preLoaderRoute: typeof ApiPublicAudiosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/biblioteca': {
+      id: '/api/public/biblioteca'
+      path: '/api/public/biblioteca'
+      fullPath: '/api/public/biblioteca'
+      preLoaderRoute: typeof ApiPublicBibliotecaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/compras': {
+      id: '/api/public/compras'
+      path: '/api/public/compras'
+      fullPath: '/api/public/compras'
+      preLoaderRoute: typeof ApiPublicComprasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/enxoval': {
+      id: '/api/public/enxoval'
+      path: '/api/public/enxoval'
+      fullPath: '/api/public/enxoval'
+      preLoaderRoute: typeof ApiPublicEnxovalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/perfil': {
+      id: '/api/public/perfil'
+      path: '/api/public/perfil'
+      fullPath: '/api/public/perfil'
+      preLoaderRoute: typeof ApiPublicPerfilRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/roupas': {
+      id: '/api/public/roupas'
+      path: '/api/public/roupas'
+      fullPath: '/api/public/roupas'
+      preLoaderRoute: typeof ApiPublicRoupasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/version': {
+      id: '/api/public/version'
+      path: '/api/public/version'
+      fullPath: '/api/public/version'
+      preLoaderRoute: typeof ApiPublicVersionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/webhook-compra': {
       id: '/api/public/webhook-compra'
       path: '/api/public/webhook-compra'
@@ -308,6 +468,14 @@ const rootRouteChildren: RootRouteChildren = {
   MaisRoute: MaisRoute,
   PerfilRoute: PerfilRoute,
   RoupasRoute: RoupasRoute,
+  ApiPublicAntiEnxovalRoute: ApiPublicAntiEnxovalRoute,
+  ApiPublicAudiosRoute: ApiPublicAudiosRoute,
+  ApiPublicBibliotecaRoute: ApiPublicBibliotecaRoute,
+  ApiPublicComprasRoute: ApiPublicComprasRoute,
+  ApiPublicEnxovalRoute: ApiPublicEnxovalRoute,
+  ApiPublicPerfilRoute: ApiPublicPerfilRoute,
+  ApiPublicRoupasRoute: ApiPublicRoupasRoute,
+  ApiPublicVersionRoute: ApiPublicVersionRoute,
   ApiPublicWebhookCompraRoute: ApiPublicWebhookCompraRoute,
   ApiPublicCronRetencaoDadosRoute: ApiPublicCronRetencaoDadosRoute,
 }

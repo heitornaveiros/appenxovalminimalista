@@ -10,3 +10,10 @@
 - [ ] Configurar e-mail de suporte e links de compra; depende dos dados do usuário.
 - [ ] Adaptar e conectar a plataforma de pagamento; depende do formato dos eventos e da configuração do webhook na plataforma.
 - WEBHOOK_SECRET salvo. Administrador configurado. ACESSO_LIVRE permanece true, como antes; desativar ao lançar.
+
+# App de iPhone e Android (pasta expo/)
+- [x] App criado com as telas Início, Roupas, Compras, Anti-Enxoval e Mais (perfil), no visual Ninho Sereno.
+- [x] Rotas do celular em /api/public (enxoval, perfil, roupas, compras, anti-enxoval, audios, biblioteca) com as mesmas regras do site.
+- [ ] Entrada na conta pelo celular e troca dos dados do aparelho pelos da conta (lib/store.tsx passa a usar lib/api.gen.ts). Espera o cliente de contas do celular, gerado no início da próxima conversa; depois rodar o instalador da skill supabase-auth-expo. Sem ele, as rotas do celular respondem erro.
+- [ ] Depois da entrada: telas de Áudios e Biblioteca, bloqueio por compra, preço editável no Anti-Enxoval, exportar e excluir conta.
+- [ ] Ícone próprio do app e conferência em aparelho real (só foi conferido na visualização rápida).

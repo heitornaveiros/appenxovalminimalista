@@ -13,37 +13,53 @@ export const hairline = StyleSheet.hairlineWidth;
 // Hex mirror of the RGB channels in global.css — change a token in both places.
 export const palette = {
   light: {
-    background: "#f2f2f7",
-    foreground: "#000000",
+    background: "#fbf9f5",
+    foreground: "#2c2a29",
     card: "#ffffff",
-    cardForeground: "#000000",
-    primary: "#0040dd",
+    cardForeground: "#2c2a29",
+    primary: "#b0603f",
     primaryForeground: "#ffffff",
-    secondary: "#e5e5ea",
-    secondaryForeground: "#000000",
-    muted: "#e5e5ea",
-    mutedForeground: "#5c5c61",
-    destructive: "#d70015",
+    secondary: "#eef3f0",
+    secondaryForeground: "#2c2a29",
+    muted: "#efece7",
+    mutedForeground: "#6b6661",
+    destructive: "#b3261e",
     destructiveForeground: "#ffffff",
-    border: "#e7e7e8",
-    input: "#e5e5ea",
+    border: "#e8e4dd",
+    input: "#efece7",
   },
   dark: {
-    background: "#000000",
-    foreground: "#ffffff",
-    card: "#1c1c1e",
-    cardForeground: "#ffffff",
-    primary: "#409cff",
-    primaryForeground: "#000000",
-    secondary: "#2c2c2e",
-    secondaryForeground: "#ffffff",
-    muted: "#2c2c2e",
-    mutedForeground: "#98989d",
-    destructive: "#ff453a",
-    destructiveForeground: "#000000",
-    border: "#38383a",
-    input: "#2c2c2e",
+    background: "#1f1c1a",
+    foreground: "#f3eee8",
+    card: "#2a2623",
+    cardForeground: "#f3eee8",
+    primary: "#e09a7b",
+    primaryForeground: "#2b1810",
+    secondary: "#2c3632",
+    secondaryForeground: "#f3eee8",
+    muted: "#332e2a",
+    mutedForeground: "#b5ada4",
+    destructive: "#f2877e",
+    destructiveForeground: "#2b0f0c",
+    border: "#3d3732",
+    input: "#332e2a",
   },
+} as const;
+
+// Ideia do app: uma lista que encolhe; cada risco é um alívio. Verbo do movimento: riscar.
+// Cores da marca fora dos papéis do tema: sálvia marca o que já está pronto, terracota suave o que está selecionado.
+export const marca = {
+  light: { salvia: "#5f8271", salviaSuave: "#eef3f0", terracotaSuave: "#f4e1d8" },
+  dark: { salvia: "#9dbbae", salviaSuave: "#2c3632", terracotaSuave: "#4a3026" },
+} as const;
+
+// Uma família por peso: no Android o peso não é sintetizado sobre uma fonte carregada.
+export const fontes = {
+  titulo: "Lora_600SemiBold",
+  tituloForte: "Lora_700Bold",
+  corpo: "PlusJakartaSans_400Regular",
+  corpoMedio: "PlusJakartaSans_500Medium",
+  corpoForte: "PlusJakartaSans_600SemiBold",
 } as const;
 
 export type ColorScheme = keyof typeof palette;
@@ -56,6 +72,10 @@ export function useAppColorScheme(): ColorScheme {
 
 export function useThemeColors(): ThemeColors {
   return palette[useAppColorScheme()];
+}
+
+export function useMarca(): (typeof marca)[ColorScheme] {
+  return marca[useAppColorScheme()];
 }
 
 /**
