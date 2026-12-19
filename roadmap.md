@@ -16,4 +16,6 @@
 - [x] Rotas do celular em /api/public (enxoval, perfil, roupas, compras, anti-enxoval, audios, biblioteca) com as mesmas regras do site.
 - [ ] Entrada na conta pelo celular e troca dos dados do aparelho pelos da conta (lib/store.tsx passa a usar lib/api.gen.ts). Espera o cliente de contas do celular, gerado no início da próxima conversa; depois rodar o instalador da skill supabase-auth-expo. Sem ele, as rotas do celular respondem erro.
 - [ ] Depois da entrada: telas de Áudios e Biblioteca, bloqueio por compra, preço editável no Anti-Enxoval, exportar e excluir conta.
-- [ ] Ícone próprio do app e conferência em aparelho real (só foi conferido na visualização rápida).
+- [x] Ícone próprio, nome, textos das lojas (expo/store.config.json), arte do Google Play e capturas de tela (expo/assets/play e expo/assets/app-store).
+- [ ] Envio às lojas: depende das contas de desenvolvedor do usuário (Apple e Google) e dos botões em Publicar. Refazer textos e capturas depois que a entrada na conta existir.
+- [ ] Compra de conteúdo digital no celular: as lojas exigem compra pelo sistema da própria loja; decidir com o usuário antes do bloqueio por compra.
